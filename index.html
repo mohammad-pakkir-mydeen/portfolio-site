@@ -4,14 +4,16 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Mohammad Pakkir Mydeen — Software Engineer. Backend systems, cloud infrastructure, distributed systems and intelligent applications." />
+    <meta name="description" content="Mohammad Pakkir Mydeen — Software Engineer. Backend systems, AI tools, data pipelines, cloud infrastructure and distributed systems." />
+    <script>
+      // Set the light and the environment before the first paint. The first names are also in theme.ts and environment.ts.
+      var look = document.documentElement.dataset;
+      look.theme = localStorage.getItem("portfolio-theme") === "day" ? "day" : "night";
+      look.environment = localStorage.getItem("portfolio-environment") || "forest";
+      if (!/^#(forest|farm|ocean|desert|winter|autumn)$/.test("#" + look.environment)) look.environment = "forest";
+      if (location.hash.length > 1 && location.hash !== "#home") look.deep = ""; // Not the first page: hide its static text.
+    </script>
     <title>Mohammad Pakkir Mydeen — Software Engineer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
   </head>
   <body>
     <div id="root"></div>

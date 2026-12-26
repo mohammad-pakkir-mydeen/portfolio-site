@@ -1,0 +1,11 @@
+schema: spec-driven
+context: |
+  Mohammad Pakkir Mydeen's portfolio: one page, React, TypeScript, Vite, Tailwind, 3D scenes with React Three Fiber.
+  GitHub Pages serves it at /portfolio-site/. Every push to main builds and publishes it, so main is the live site.
+  openspec/specs holds what works today. openspec/changes holds what is still to build.
+  All text about Mohammad lives in src/content and must match his CV. Never invent facts, numbers or links.
+  The 3D avatars are the character of the site: make them cheaper, do not remove them.
+  Write in plain, simple English. Never put phone numbers, addresses, passwords or keys in this public repo.
+rules:
+  tasks:
+    - Every task group ends with a passing build (npm run build)

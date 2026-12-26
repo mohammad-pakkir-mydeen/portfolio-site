@@ -1,0 +1,623 @@
+/* The landscape behind the page. Its colours come from environments.css.
+   --u is one unit of the drawings. The land is at least 38% of the screen high and never narrower than the screen. */
+.world {
+  --u: max(0.0625vw, 0.1056lvh);
+  --look: 0;
+  --drop: 0px;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -10;
+  height: 100lvh;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+  background: linear-gradient(rgb(var(--sky-top)), rgb(var(--sky-mid)) 58%, rgb(var(--sky-low)) 86%);
+}
+
+.world :is(.land, .air, .sea, .sun, .water, .veil) {
+  transition: transform 1100ms cubic-bezier(0.22, 0.8, 0.24, 1), opacity 900ms ease;
+}
+
+.stars {
+  position: absolute;
+  inset: 0 0 45%;
+  opacity: var(--stars);
+  background-image: radial-gradient(1px 1px at 12% 18%, #fff, transparent), radial-gradient(1.4px 1.4px at 31% 42%, #fff, transparent),
+    radial-gradient(1px 1px at 47% 12%, #fff, transparent), radial-gradient(1.6px 1.6px at 66% 34%, #fff, transparent),
+    radial-gradient(1px 1px at 78% 8%, #fff, transparent), radial-gradient(1.2px 1.2px at 88% 52%, #fff, transparent),
+    radial-gradient(1px 1px at 5% 64%, #fff, transparent), radial-gradient(1px 1px at 57% 72%, #fff, transparent);
+  background-size: 420px 300px;
+}
+
+/* It wanders to the left and sinks while the visitor goes through the pages. */
+.sun {
+  position: absolute;
+  top: 13lvh;
+  left: 62vw;
+  width: 46lvh;
+  height: 46lvh;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(var(--sun) / 0.95) 0 30%, rgb(var(--sun) / 0.32) 31%, transparent 70%);
+  opacity: var(--sun-strength);
+  transform: translate(calc(var(--page) * -5vw), calc(var(--page) * 2.6lvh));
+}
+
+.land {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: calc(3200 * var(--u));
+  height: calc(360 * var(--u));
+  color: rgb(var(--land-1));
+  /* A step per page, and a little with the cursor. */
+  transform: translate3d(calc((var(--page) * -60 - var(--look) * 14) * var(--u)), var(--drop), 0);
+}
+.land[data-layer="1"] {
+  color: rgb(var(--land-2));
+  transform: translate3d(calc((var(--page) * -120 - var(--look) * 30) * var(--u)), var(--drop), 0);
+}
+.land:is([data-layer="2"], [data-layer="3"]) {
+  color: rgb(var(--land-3));
+  transform: translate3d(calc((var(--page) * -200 - var(--look) * 56) * var(--u)), var(--drop), 0);
+}
+.land > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* Below the drawing, for screens where the land is lifted. */
+.land::after {
+  position: absolute;
+  inset: calc(100% - 1px) 0 auto;
+  height: 12lvh;
+  content: "";
+  background: currentColor;
+}
+.land-body {
+  fill: currentColor;
+}
+.land-light {
+  fill: rgb(var(--land-light));
+}
+.land-glow {
+  fill: rgb(var(--lamp));
+}
+
+/* The page is read against the sky, so the land steps back on every page but the first. */
+.world:not([data-home]) {
+  --drop: 5lvh;
+}
+.veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(oklch(var(--canvas) / 0.72), oklch(var(--canvas) / 0.66) 78%, oklch(var(--canvas) / 0.3));
+}
+.world:not([data-home]) .sun {
+  opacity: calc(var(--sun-strength) * 0.4);
+}
+.world[data-home] .veil {
+  opacity: 0;
+}
+
+/* Animals */
+.air {
+  position: absolute;
+  inset: 0;
+  color: rgb(var(--land-3));
+}
+.creature {
+  position: absolute;
+  width: calc(var(--size) * var(--u));
+  aspect-ratio: 1;
+  transition: opacity 700ms ease, visibility 700ms;
+}
+.creature-way {
+  position: absolute;
+  inset: 0;
+}
+.creature-jump {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  translate: calc(var(--dx) * 100%) calc(var(--dy) * 100%);
+}
+/* The outline stands on the lower edge of its square. */
+.creature-shape {
+  width: 100%;
+  height: 100%;
+  background: currentColor;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: 50% 100%;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: 50% 100%;
+  transform-origin: 50% 100%;
+}
+.creature[data-left] .creature-shape {
+  scale: -1 1;
+}
+[data-on-animal] body {
+  cursor: pointer;
+}
+
+.breathe .creature-shape {
+  animation: breathe 2.8s calc(var(--i) * -0.9s) ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  to {
+    transform: scale(1.012, 1.028);
+  }
+}
+
+/* A walk is a slow way there and back, a turn at each end, and a small rocking like a paper puppet. */
+.walk .creature-way {
+  animation: walk var(--seconds) linear infinite;
+}
+.walk .creature-shape {
+  animation: step 0.5s ease-in-out infinite alternate;
+}
+@keyframes walk {
+  0%,
+  4% {
+    transform: none;
+  }
+  46%,
+  50% {
+    transform: translateX(calc(var(--by) * var(--u)));
+  }
+  50.6%,
+  54% {
+    transform: translateX(calc(var(--by) * var(--u))) scaleX(-1);
+  }
+  96%,
+  99.4% {
+    transform: scaleX(-1);
+  }
+}
+.walk[data-left] .creature-way {
+  animation-direction: normal;
+}
+@keyframes step {
+  from {
+    transform: rotate(-1.6deg);
+  }
+  to {
+    transform: rotate(1.6deg) translateY(-2%);
+  }
+}
+
+.cross .creature-way {
+  animation: cross var(--seconds) var(--delay) linear infinite;
+}
+.cross[data-left] .creature-way {
+  animation-direction: reverse;
+}
+.cross .creature-shape {
+  animation: float 2.4s calc(var(--i) * -0.7s) ease-in-out infinite alternate;
+}
+@keyframes cross {
+  from {
+    transform: translateX(calc(var(--size) * var(--u) * -4));
+  }
+  to {
+    transform: translateX(calc(100vw + var(--size) * var(--u) * 4));
+  }
+}
+@keyframes float {
+  from {
+    transform: translateY(-7%) rotate(-2.5deg);
+  }
+  to {
+    transform: translateY(7%) rotate(2.5deg);
+  }
+}
+
+.circle .creature-way {
+  animation: circle var(--seconds) linear infinite;
+}
+@keyframes circle {
+  from {
+    transform: rotate(0deg) translateX(13vw) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) translateX(13vw) rotate(-180deg) scale(0.72);
+  }
+  to {
+    transform: rotate(360deg) translateX(13vw) rotate(-360deg) scale(1);
+  }
+}
+
+.leap .creature-way {
+  transform-origin: 50% 50%;
+  animation: leap var(--seconds) ease-in-out infinite;
+}
+@keyframes leap {
+  0%,
+  30% {
+    transform: translate(-60%, 150%) rotate(-52deg);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1);
+  }
+  42% {
+    transform: translate(60%, -95%) rotate(-4deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.3);
+  }
+  55%,
+  100% {
+    transform: translate(180%, 150%) rotate(58deg);
+  }
+}
+
+/* Things */
+.thing {
+  position: absolute;
+  width: calc(var(--size) * var(--u));
+  aspect-ratio: 1;
+  translate: -50% 0;
+}
+.thing svg {
+  display: block;
+  width: 100%;
+  fill: currentColor;
+}
+.sails {
+  translate: -50% 50%;
+  animation: turn 16s linear infinite;
+}
+@keyframes turn {
+  to {
+    rotate: 1turn;
+  }
+}
+.tractor {
+  aspect-ratio: 120 / 84;
+  animation: drive 60s linear infinite alternate;
+}
+@keyframes drive {
+  to {
+    transform: translateX(calc(420 * var(--u)));
+  }
+}
+.beam {
+  aspect-ratio: 5;
+  translate: 0 50%;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, rgb(var(--lamp) / 0.75), transparent);
+  clip-path: polygon(0 47%, 100% 0, 100% 100%, 0 53%);
+  animation: beam 9s ease-in-out infinite;
+}
+@keyframes beam {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(-1);
+  }
+}
+.smoke i {
+  position: absolute;
+  inset: auto auto 0 38%;
+  width: 26%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(var(--land-light));
+  opacity: 0;
+  animation: smoke 6s linear infinite;
+}
+.smoke i:nth-child(2) {
+  animation-delay: -2s;
+}
+.smoke i:nth-child(3) {
+  animation-delay: -4s;
+}
+@keyframes smoke {
+  15% {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 0;
+    transform: translate(90%, -420%) scale(3);
+  }
+}
+
+/* Wheat in front of everything, bent by the wind from its foot. */
+.land.front > svg {
+  transform-origin: 0 100%;
+  animation: wind 4.6s ease-in-out infinite alternate;
+}
+@keyframes wind {
+  from {
+    transform: skewX(-1.2deg);
+  }
+  to {
+    transform: skewX(1.6deg);
+  }
+}
+
+/* The ocean: the first page is its surface, and every page after it is deeper. */
+.water {
+  display: none;
+}
+[data-environment="ocean"] .water {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: linear-gradient(rgb(var(--water-top)), rgb(var(--water-low)));
+}
+.world[data-home] .water {
+  opacity: 0;
+}
+/* Light from above, which ends in the deep. */
+.water::before,
+.water::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  transition: opacity 1100ms ease;
+}
+.water::before {
+  background: linear-gradient(102deg, transparent 18%, rgb(var(--sun) / 0.2) 22% 27%, transparent 33% 42%, rgb(var(--sun) / 0.15) 47% 55%, transparent 60% 70%, rgb(var(--sun) / 0.18) 74% 77%, transparent 83%);
+  mask-image: linear-gradient(#000, transparent 85%);
+  opacity: calc(1 - var(--page) * 0.17);
+}
+.water::after {
+  background: rgb(var(--water-deep));
+  opacity: calc((var(--page) - 1) * 0.115);
+}
+.sea {
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(150 * var(--u));
+}
+.sea svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: calc(3200 * var(--u));
+  height: calc((150 - var(--wave) * 42) * var(--u));
+  fill: color-mix(in srgb, rgb(var(--water-top)), rgb(var(--water-low)) calc(var(--wave) * 45%));
+  animation: waves calc(26s - var(--wave) * 6s) linear infinite;
+}
+.sea svg:nth-child(2) {
+  animation-direction: reverse;
+}
+@keyframes waves {
+  to {
+    transform: translateX(calc(-400 * var(--u)));
+  }
+}
+[data-environment="ocean"] .world .land[data-layer="0"] {
+  transform: translate3d(calc(var(--look) * -14 * var(--u)), 0, 0);
+}
+[data-environment="ocean"] .world:not([data-home]) :is(.land[data-layer="0"], .sea) {
+  transform: translateY(-115lvh);
+}
+[data-environment="ocean"] .world:not([data-home]) .sun {
+  opacity: 0;
+}
+[data-environment="ocean"] .world[data-home] .land:is([data-layer="1"], [data-layer="2"]) {
+  transform: translateY(60lvh);
+}
+[data-environment="ocean"] .veil {
+  background: oklch(var(--canvas) / 0.36);
+}
+[data-environment="ocean"] .air {
+  color: rgb(var(--land-3));
+}
+/* In the evening the water is dark, so the animals in it are lighter than the water. */
+[data-environment="ocean"][data-theme="night"] .world:not([data-home]) :is(.air, .creature) {
+  color: rgb(58 132 156);
+}
+
+/* Some animals live only at some depths. */
+.world[data-page="0"] [data-pages]:not([data-pages~="0"]),
+.world[data-page="1"] [data-pages]:not([data-pages~="1"]),
+.world[data-page="2"] [data-pages]:not([data-pages~="2"]),
+.world[data-page="3"] [data-pages]:not([data-pages~="3"]),
+.world[data-page="4"] [data-pages]:not([data-pages~="4"]),
+.world[data-page="5"] [data-pages]:not([data-pages~="5"]),
+.world[data-page="6"] [data-pages]:not([data-pages~="6"]),
+.world[data-page="7"] [data-pages]:not([data-pages~="7"]),
+.world[data-page="8"] [data-pages]:not([data-pages~="8"]) {
+  visibility: hidden;
+  opacity: 0;
+}
+.world [data-pages]:not([data-pages~="0"]) .creature-way {
+  will-change: transform;
+}
+
+/* What is in the air: fireflies, seeds, bubbles, sand, snow or leaves. */
+.weather {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 200%;
+  animation: weather-fall calc(24s + var(--air) * 11s) linear infinite;
+}
+.flake {
+  position: absolute;
+  top: var(--along);
+  left: var(--across);
+  width: 6px;
+  height: 6px;
+  background: rgb(var(--flake));
+  border-radius: 50%;
+  opacity: 0.7;
+  transform: rotate(var(--turn)) scale(var(--size));
+}
+[data-environment="forest"] .flake {
+  width: 5px;
+  height: 5px;
+  box-shadow: 0 0 10px 3px rgb(var(--flake) / 0.45);
+}
+[data-environment="farm"] .flake {
+  width: 9px;
+  height: 3px;
+  opacity: 0.55;
+}
+[data-environment="ocean"] .flake {
+  width: 12px;
+  height: 12px;
+  background: rgb(var(--flake) / 0.12);
+  border: 1.5px solid rgb(var(--flake));
+}
+[data-environment="ocean"] .world[data-home] .weather {
+  opacity: 0;
+}
+[data-environment="desert"] .flake {
+  width: 26px;
+  height: 2px;
+  transform: scale(var(--size));
+}
+[data-environment="autumn"] .flake {
+  width: 15px;
+  height: 15px;
+  border-radius: 0 80% 0 80%;
+}
+[data-environment="desert"] .weather {
+  width: 200%;
+  height: 100%;
+  animation: weather-blow calc(14s + var(--air) * 6s) linear infinite;
+}
+[data-environment="desert"] .weather .flake {
+  top: var(--across);
+  left: var(--along);
+}
+:is([data-environment="forest"], [data-environment="ocean"]) .weather {
+  animation-direction: reverse;
+}
+@keyframes weather-fall {
+  from {
+    transform: translate(0, -50%);
+  }
+  50% {
+    transform: translate(3vw, -25%);
+  }
+  to {
+    transform: translate(0, 0);
+  }
+}
+@keyframes weather-blow {
+  from {
+    transform: translate(-50%, 0);
+  }
+  to {
+    transform: translate(0, 0);
+  }
+}
+
+.ripple {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  margin: -60px;
+  border: 2px solid rgb(var(--flake));
+  border-radius: 50%;
+}
+
+.animal-label {
+  position: absolute;
+  display: flex;
+  gap: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  white-space: nowrap;
+  color: oklch(var(--ink));
+  background: oklch(var(--panel));
+  border: 1px solid oklch(var(--accent) / 0.7);
+  border-radius: 999px;
+  translate: -50% -100%;
+  animation: pop 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Small pictures of the environments */
+.postcard {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  background: linear-gradient(rgb(var(--sky-top)), rgb(var(--sky-mid)) 50%, rgb(var(--sky-low)) 85%);
+}
+.postcard i {
+  position: absolute;
+}
+.postcard-sun {
+  top: 14%;
+  right: 16%;
+  width: 26%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(var(--sun));
+}
+.postcard-hill {
+  inset: 58% -20% -40% 20%;
+  border-radius: 50%;
+  background: rgb(var(--land-1));
+}
+.postcard-ground {
+  inset: 76% -30% -60%;
+  border-radius: 50%;
+  background: rgb(var(--land-3));
+}
+.postcard-animal {
+  bottom: 17%;
+  left: 14%;
+  width: 46%;
+  aspect-ratio: 1;
+  background: rgb(var(--land-3));
+  mask: center bottom / contain no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center bottom;
+  -webkit-mask-size: contain;
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.postcard-button {
+  border-radius: 10px;
+}
+.postcard-button .postcard {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), outline-color 200ms ease;
+}
+.postcard-button:hover .postcard {
+  transform: translateY(-3px);
+}
+.postcard-button:hover .postcard-animal {
+  transform: translateX(16%);
+}
+.postcard-button:is([aria-pressed="true"], [aria-checked="true"]) .postcard {
+  outline-color: oklch(var(--accent));
+}
+
+@media (max-width: 767px) {
+  /* The feet of the animals stay above the buttons at the bottom. */
+  .world[data-home] {
+    --drop: -6lvh;
+  }
+  .weather:nth-of-type(even) {
+    display: none;
+  }
+  .sun {
+    top: 9lvh;
+    left: calc(90vw - 15lvh);
+    width: 30lvh;
+    height: 30lvh;
+    opacity: calc(var(--sun-strength) * 0.3); /* The text scrolls over it. */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world :is(.creature-way, .creature-shape, .thing, .thing i, .weather, svg) {
+    animation: none !important;
+  }
+  .weather,
+  .leap {
+    display: none;
+  }
+  .cross .creature-way {
+    transform: translateX(62vw);
+  }
+}

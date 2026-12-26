@@ -1,87 +1,53 @@
-import { useEffect, useState } from "react";
+import { createElement, useState } from "react";
+import CursorLight from "./components/CursorLight";
+import EnvelopeIntro, { shouldShowIntro } from "./components/EnvelopeIntro";
+import Footer from "./components/Footer";
 import Navbar from "./components/Navbar/Navbar";
-import Hero from "./components/Hero/Hero";
-import About from "./components/About/About";
-import Experience from "./components/Experience/Experience";
-import Projects from "./components/Projects/Projects";
-import Skills from "./components/Skills/Skills";
-import Education from "./components/Education/Education";
-import Achievements from "./components/Achievements/Achievements";
-import Contact from "./components/Contact/Contact";
-import Footer from "./components/Footer/Footer";
-import EnvelopeIntro, { shouldShowIntro } from "./components/shared/EnvelopeIntro";
-// Preload all 3D models at module level so they warm the cache during the intro
-import { useGLTF } from "@react-three/drei";
-import introModel from "./assets/models/intro.glb";
-import backflipModel from "./assets/models/backflip.glb";
-import epModel from "./assets/models/ep.glb";
-useGLTF.preload(introModel);
-useGLTF.preload(backflipModel);
-useGLTF.preload(epModel);
+import { NextPage, Pager } from "./components/Pager";
+import { ScenesAllowed } from "./components/SceneSlot";
+import Desk from "./desk/Desk";
+import { loaded, pageStore } from "./pages";
+import Hero from "./sections/Hero/Hero";
+import World from "./world/World";
 
-export type ThemeName = "red-white" | "paper" | "crimson" | "light";
-
-const themeNames: ThemeName[] = ["red-white", "paper", "crimson", "light"];
-
-function getInitialTheme(): ThemeName {
-  const saved = window.localStorage.getItem("portfolio-theme") as ThemeName | null;
-  return saved && themeNames.includes(saved) ? saved : "red-white";
-}
+loaded.home = Hero;
 
 export default function App() {
-  const [theme, setTheme] = useState<ThemeName>(getInitialTheme);
-  const [mousePos, setMousePos] = useState({ x: -1000, y: -1000 });
   const [showIntro, setShowIntro] = useState(shouldShowIntro);
-
-  useEffect(() => {
-    window.localStorage.setItem("portfolio-theme", theme);
-    document.documentElement.dataset.theme = theme;
-  }, [theme]);
-
-  useEffect(() => {
-    const handlePointerMove = (e: PointerEvent) => {
-      setMousePos({ x: e.clientX, y: e.clientY });
-    };
-    window.addEventListener("pointermove", handlePointerMove, { passive: true });
-    return () => window.removeEventListener("pointermove", handlePointerMove);
-  }, []);
+  const { id: page, opened } = pageStore.use();
 
   return (
-    <div className="relative min-h-screen bg-base" data-theme={theme}>
-      {/* Envelope intro — plays once per session, unmounts when done */}
-      {showIntro && (
-        <EnvelopeIntro onDone={() => setShowIntro(false)} />
-      )}
-
-      {/* Subtle cursor-following ambient spotlight */}
-      <div
-        className="pointer-events-none fixed inset-0 z-0 transition-opacity duration-500"
-        style={{
-          background: `radial-gradient(700px circle at ${mousePos.x}px ${mousePos.y}px, rgb(var(--accent) / 0.045), transparent 80%)`,
-        }}
-        aria-hidden="true"
-      />
+    <div className="relative">
+      {showIntro && <EnvelopeIntro onDone={() => setShowIntro(false)} />}
+      <World />
+      <CursorLight />
 
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-base"
+        onClick={(event) => {
+          event.preventDefault(); // The address belongs to the pages.
+          document.getElementById("main-content")?.focus();
+        }}
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-control focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-canvas"
       >
         Skip to content
       </a>
 
-      <Navbar theme={theme} onThemeChange={setTheme} />
+      <Navbar />
 
-      <main id="main-content">
-        <Hero />
-        <About />
-        <Experience />
-        <Projects />
-        <Skills />
-        <Education />
-        <Achievements />
-        <Contact />
-      </main>
-      <Footer />
+      <ScenesAllowed.Provider value={!showIntro}>
+        <main id="main-content" tabIndex={-1} className="!outline-none">
+          {opened.map((id) => (
+            <div key={id} className="page" hidden={id !== page}>
+              {createElement(loaded[id])}
+              {id !== "home" && <NextPage after={id} />}
+            </div>
+          ))}
+        </main>
+      </ScenesAllowed.Provider>
+      {page === "contact" && <Footer />}
+      <Pager />
+      <Desk />
     </div>
   );
 }

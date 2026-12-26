@@ -1,0 +1,33 @@
+## ADDED Requirements
+
+### Requirement: Complete environments
+A visitor SHALL be able to choose forest, farm, ocean, desert, winter or autumn on the first page and in the menu. The environment SHALL decide the land, weather, animals, colours, typeface, cards, buttons, mountain and 3D light. The choice SHALL be kept for the next visit.
+
+#### Scenario: Choose the ocean
+- **WHEN** the visitor chooses the ocean
+- **THEN** the whole site becomes the ocean, and nothing of the environment before stays
+
+### Requirement: Evening and day
+Every environment SHALL have an evening and a day. Text SHALL have a contrast of at least 4.5 to 1 against its card or the sky in all of them.
+
+#### Scenario: Switch to day
+- **WHEN** the visitor chooses day
+- **THEN** the same environment is shown in daylight
+
+### Requirement: Animals can be found
+Every animal SHALL live in one environment, SHALL react to a click or touch, and SHALL then appear in the field guide. What was found SHALL stay in this browser only.
+
+#### Scenario: Click a deer
+- **WHEN** the visitor clicks a deer in the forest
+- **THEN** it jumps, its name is shown, and the field guide counts one more
+
+#### Scenario: Something lies over an animal
+- **WHEN** the visitor clicks a card, link or button that lies over an animal
+- **THEN** only the card, link or button reacts
+
+### Requirement: Calm for those who ask
+The environment SHALL stand still when the visitor prefers reduced motion.
+
+#### Scenario: Reduced motion
+- **WHEN** the visitor prefers reduced motion
+- **THEN** land and animals are shown and nothing moves, falls or blows

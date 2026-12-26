@@ -1,0 +1,386 @@
+/* What an environment looks like. First the colours of its land for the evening and for the day, also used by the small pictures,
+   then its type, cards and buttons. Page colours are "lightness chroma hue" for oklch(), so text keeps its contrast everywhere. */
+
+:root {
+  --radius: 14px;
+  --radius-control: 10px;
+  --font-display: system-ui, sans-serif;
+  --display-weight: 700;
+  --display-spacing: -0.025em;
+  --card-shadow: 0 18px 36px -22px rgb(0 0 0 / 0.55);
+}
+
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --canvas: 0.17 var(--tint) var(--hue);
+  --canvas-soft: 0.19 var(--tint) var(--hue);
+  --panel: 0.22 var(--tint) var(--hue);
+  --panel-raised: 0.275 calc(var(--tint) * 1.15) var(--hue);
+  --panel-border: 0.42 calc(var(--tint) * 1.4) var(--hue);
+  --ink: 0.97 0.012 var(--hue);
+  --ink-muted: 0.84 0.026 var(--hue);
+  --ink-faint: 0.77 0.03 var(--hue);
+  --accent: 0.82 var(--vivid) var(--accent-hue);
+  --accent-soft: 0.86 calc(var(--vivid) * 0.7) var(--accent-hue);
+  --accent-cool: 0.87 calc(var(--vivid) * 0.75) var(--second-hue);
+  --good: 0.84 0.15 150;
+  --alarm: 0.74 0.17 25;
+}
+:root[data-theme="day"] {
+  color-scheme: light;
+  --canvas: 0.965 0.018 var(--hue);
+  --canvas-soft: 0.975 0.012 var(--hue);
+  --panel: 0.99 0.007 var(--hue);
+  --panel-raised: 0.955 0.018 var(--hue);
+  --panel-border: 0.82 0.035 var(--hue);
+  --ink: 0.24 0.03 var(--hue);
+  --ink-muted: 0.36 0.035 var(--hue);
+  --ink-faint: 0.42 0.035 var(--hue);
+  --accent: 0.42 calc(var(--vivid) * 0.75) var(--accent-hue);
+  --accent-soft: 0.46 calc(var(--vivid) * 0.7) var(--accent-hue);
+  --accent-cool: 0.41 calc(var(--vivid) * 0.75) var(--second-hue);
+  --good: 0.43 0.12 150;
+  --alarm: 0.48 0.19 25;
+  --card-shadow: 0 16px 30px -22px rgb(20 30 40 / 0.45);
+}
+
+/* Colours of the land */
+[data-environment="forest"] {
+  --hue: 165;
+  --tint: 0.032;
+  --accent-hue: 128;
+  --second-hue: 92;
+  --vivid: 0.17;
+  --sky-top: 9 30 33;
+  --sky-mid: 23 66 60;
+  --sky-low: 142 176 112;
+  --sun: 247 232 170;
+  --sun-strength: 0.85;
+  --stars: 0.5;
+  --land-1: 56 104 78;
+  --land-2: 25 64 52;
+  --land-3: 8 30 27;
+  --land-light: 120 160 120;
+  --lamp: 255 214 120;
+  --flake: 236 240 140;
+}
+[data-environment="farm"] {
+  --hue: 262;
+  --tint: 0.045;
+  --accent-hue: 85;
+  --second-hue: 135;
+  --vivid: 0.155;
+  --sky-top: 17 24 62;
+  --sky-mid: 66 62 116;
+  --sky-low: 250 183 106;
+  --sun: 255 214 130;
+  --sun-strength: 1;
+  --stars: 0.35;
+  --land-1: 126 98 92;
+  --land-2: 72 56 66;
+  --land-3: 26 24 42;
+  --land-light: 214 160 112;
+  --lamp: 255 206 110;
+  --flake: 255 218 150;
+}
+[data-environment="ocean"] {
+  --hue: 222;
+  --tint: 0.045;
+  --accent-hue: 196;
+  --second-hue: 90;
+  --vivid: 0.12;
+  --sky-top: 8 24 58;
+  --sky-mid: 18 66 104;
+  --sky-low: 245 190 140;
+  --sun: 255 226 170;
+  --sun-strength: 0.95;
+  --stars: 0.5;
+  --land-1: 15 50 76;
+  --land-2: 10 62 86;
+  --land-3: 3 24 42;
+  --land-light: 226 160 130;
+  --lamp: 255 224 150;
+  --flake: 160 232 240;
+  --water-top: 16 90 118;
+  --water-low: 6 44 76;
+  --water-deep: 1 8 22;
+}
+[data-environment="desert"] {
+  --hue: 335;
+  --tint: 0.045;
+  --accent-hue: 62;
+  --second-hue: 10;
+  --vivid: 0.15;
+  --sky-top: 30 17 52;
+  --sky-mid: 104 44 88;
+  --sky-low: 247 146 92;
+  --sun: 255 196 128;
+  --sun-strength: 1;
+  --stars: 0.75;
+  --land-1: 158 72 84;
+  --land-2: 100 42 66;
+  --land-3: 42 18 40;
+  --land-light: 240 160 110;
+  --lamp: 255 206 120;
+  --flake: 255 186 130;
+}
+[data-environment="winter"] {
+  --hue: 258;
+  --tint: 0.04;
+  --accent-hue: 232;
+  --second-hue: 165;
+  --vivid: 0.105;
+  --sky-top: 8 16 46;
+  --sky-mid: 30 62 112;
+  --sky-low: 150 196 226;
+  --sun: 236 244 255;
+  --sun-strength: 0.7;
+  --stars: 0.9;
+  --land-1: 92 130 176;
+  --land-2: 46 76 122;
+  --land-3: 17 32 66;
+  --land-light: 226 238 252;
+  --lamp: 255 208 118;
+  --flake: 255 255 255;
+}
+[data-environment="autumn"] {
+  --hue: 32;
+  --tint: 0.032;
+  --accent-hue: 50;
+  --second-hue: 85;
+  --vivid: 0.165;
+  --sky-top: 36 14 22;
+  --sky-mid: 108 38 32;
+  --sky-low: 246 164 74;
+  --sun: 255 212 128;
+  --sun-strength: 0.95;
+  --stars: 0.15;
+  --land-1: 178 76 36;
+  --land-2: 108 38 26;
+  --land-3: 40 14 16;
+  --land-light: 240 176 96;
+  --lamp: 255 206 110;
+  --flake: 240 138 56;
+}
+
+[data-theme="day"][data-environment="forest"],
+[data-theme="day"] [data-environment="forest"] {
+  --sky-top: 188 222 222;
+  --sky-mid: 222 238 224;
+  --sky-low: 250 247 214;
+  --sun: 255 246 200;
+  --stars: 0;
+  --land-1: 156 198 158;
+  --land-2: 88 148 108;
+  --land-3: 30 84 62;
+  --land-light: 226 240 206;
+  --flake: 150 176 60;
+}
+[data-theme="day"][data-environment="farm"],
+[data-theme="day"] [data-environment="farm"] {
+  --hue: 95;
+  --sky-top: 178 214 238;
+  --sky-mid: 220 235 240;
+  --sky-low: 255 246 214;
+  --sun: 255 240 178;
+  --stars: 0;
+  --land-1: 214 206 128;
+  --land-2: 206 160 72;
+  --land-3: 122 84 34;
+  --land-light: 255 246 224;
+  --lamp: 255 240 200;
+  --flake: 190 150 60;
+}
+[data-theme="day"][data-environment="ocean"],
+[data-theme="day"] [data-environment="ocean"] {
+  --sky-top: 164 216 236;
+  --sky-mid: 212 238 242;
+  --sky-low: 254 246 222;
+  --sun: 255 246 206;
+  --stars: 0;
+  --land-1: 92 150 134;
+  --land-2: 58 150 170;
+  --land-3: 14 84 110;
+  --land-light: 255 255 255;
+  --flake: 255 255 255;
+  --water-top: 172 230 236;
+  --water-low: 98 186 208;
+  --water-deep: 104 172 198;
+}
+[data-theme="day"][data-environment="desert"],
+[data-theme="day"] [data-environment="desert"] {
+  --hue: 65;
+  --accent-hue: 45;
+  --sky-top: 172 212 224;
+  --sky-mid: 226 232 220;
+  --sky-low: 255 232 194;
+  --sun: 255 244 204;
+  --stars: 0;
+  --land-1: 236 188 140;
+  --land-2: 220 150 92;
+  --land-3: 142 74 42;
+  --land-light: 255 240 210;
+  --flake: 204 142 84;
+}
+[data-theme="day"][data-environment="winter"],
+[data-theme="day"] [data-environment="winter"] {
+  --sky-top: 176 206 236;
+  --sky-mid: 214 230 246;
+  --sky-low: 248 250 254;
+  --sun: 255 255 255;
+  --stars: 0;
+  --land-1: 190 210 232;
+  --land-2: 122 156 192;
+  --land-3: 48 82 124;
+  --land-light: 255 255 255;
+  --flake: 255 255 255;
+}
+[data-theme="day"][data-environment="autumn"],
+[data-theme="day"] [data-environment="autumn"] {
+  --sky-top: 214 224 224;
+  --sky-mid: 244 232 212;
+  --sky-low: 255 230 186;
+  --sun: 255 242 206;
+  --stars: 0;
+  --land-1: 232 172 96;
+  --land-2: 204 104 44;
+  --land-3: 116 48 28;
+  --land-light: 255 232 190;
+  --flake: 214 104 40;
+}
+
+/* Type */
+:root[data-environment="forest"] {
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --display-weight: 750;
+  --radius: 28px 6px 28px 6px;
+  --radius-control: 16px 5px 16px 5px;
+}
+:root[data-environment="farm"] {
+  --font-display: "Bitter Variable", Georgia, serif;
+  --display-weight: 800;
+  --display-spacing: -0.03em;
+  --radius: 6px;
+  --radius-control: 6px;
+}
+:root[data-environment="ocean"] {
+  --font-display: "Quicksand Variable", system-ui, sans-serif;
+  --display-weight: 700;
+  --radius: 28px;
+  --radius-control: 22px;
+}
+:root[data-environment="desert"] {
+  --font-display: "Josefin Sans Variable", system-ui, sans-serif;
+  --display-weight: 600;
+  --display-spacing: -0.02em;
+  --radius: 0px;
+  --radius-control: 0px;
+}
+:root[data-environment="winter"] {
+  --font-display: "Outfit Variable", system-ui, sans-serif;
+  --display-weight: 500;
+  --radius: 16px;
+  --radius-control: 10px;
+}
+:root[data-environment="autumn"] {
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --display-weight: 650;
+  --radius: 3px;
+  --radius-control: 3px;
+}
+
+/* Cards. ::after is the edge that belongs to the place: moss, planks, waves, woven cloth, snow or a seam. */
+.card-surface::after {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 10px;
+  pointer-events: none;
+  content: "";
+  transition: transform 500ms ease-in, opacity 500ms ease-in;
+}
+
+/* Forest: a leaf, with moss that grows along the upper edge. */
+:root[data-environment="forest"] .card-surface::after {
+  height: 7px;
+  background: radial-gradient(circle at 50% 0, rgb(var(--land-light) / 0.8) 5px, transparent 5.6px) 0 0 / 11px 7px repeat-x,
+    radial-gradient(circle at 50% 0, rgb(var(--land-1)) 7px, transparent 7.6px) 6px -2px / 17px 9px repeat-x;
+}
+
+/* Farm: boards with nails. They sit on a thick edge, and buttons can be pushed down on it. */
+:root[data-environment="farm"] {
+  --card-shadow: 0 6px 0 oklch(var(--panel-border)), 0 24px 34px -20px rgb(0 0 0 / 0.5);
+}
+:root[data-environment="farm"] .card-surface {
+  border-width: 2px;
+}
+:root[data-environment="farm"] .card-surface::after {
+  height: 22px;
+  background: radial-gradient(circle, oklch(var(--accent)) 2.6px, transparent 3.2px) 8px 8px / 10px 10px no-repeat,
+    radial-gradient(circle, oklch(var(--accent)) 2.6px, transparent 3.2px) calc(100% - 8px) 8px / 10px 10px no-repeat;
+}
+:root[data-environment="farm"] :is(.btn-primary, .btn-secondary) {
+  box-shadow: 0 4px 0 oklch(var(--panel-border));
+}
+:root[data-environment="farm"] .btn-primary {
+  box-shadow: 0 4px 0 oklch(var(--accent) / 0.45);
+}
+:root[data-environment="farm"] :is(.btn-primary, .btn-secondary):active {
+  box-shadow: none;
+  transform: translateY(4px);
+}
+
+/* Ocean: round like a bubble, with a wave on top. */
+:root[data-environment="ocean"] .card-surface::after {
+  height: 12px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='12'%3E%3Cpath d='M0 0h48v6q-12 8-24 0T0 6Z' fill='%2338c6d4' fill-opacity='.45'/%3E%3C/svg%3E") repeat-x;
+}
+:root[data-environment="ocean"] :is(.btn-primary, .btn-secondary) {
+  border-radius: 999px;
+  box-shadow: inset 0 9px 10px -8px rgb(255 255 255 / 0.6), inset 0 -8px 12px -8px rgb(0 20 40 / 0.45);
+}
+
+/* Desert: straight edges and a band of woven cloth. */
+:root[data-environment="desert"] .card-surface::after {
+  height: 10px;
+  background: conic-gradient(from 135deg at 50% 0, rgb(var(--land-light)) 90deg, transparent 0) 0 0 / 20px 10px repeat-x,
+    conic-gradient(from 135deg at 50% 0, rgb(var(--land-1)) 90deg, transparent 0) 10px 0 / 20px 10px repeat-x;
+}
+:root[data-environment="desert"] :is(.btn-primary, .btn-secondary) {
+  padding-top: 0.9rem;
+  letter-spacing: 0.01em;
+  border-bottom: 3px double currentColor;
+}
+
+/* Winter: ice, with snow on it that slides off when the cursor comes. */
+:root[data-environment="winter"] .card-surface {
+  border-color: rgb(var(--land-light) / 0.4);
+}
+:root[data-environment="winter"][data-theme="day"] .card-surface {
+  border-color: rgb(var(--land-2) / 0.55);
+}
+:root[data-environment="winter"] .card-surface::after {
+  height: 11px;
+  background: radial-gradient(ellipse 36px 11px at 30px 0, #f4f9ff 96%, transparent) 0 0 / 58px 11px repeat-x, linear-gradient(#f4f9ff 0 4px, transparent 4px);
+}
+:root[data-environment="winter"][data-theme="day"] .card-surface::after {
+  filter: drop-shadow(0 1px 1px rgb(var(--land-2) / 0.6));
+}
+:root[data-environment="winter"] .card-surface:hover::after {
+  opacity: 0;
+  transform: translateY(46px);
+}
+
+/* Autumn: thick paper, sewn along its edge. */
+:root[data-environment="autumn"] .card-surface::after {
+  inset: 7px;
+  height: auto;
+  border: 1.5px dashed oklch(var(--accent) / 0.32);
+  border-radius: 2px;
+}
+:root[data-environment="autumn"] :is(.btn-primary, .btn-secondary) {
+  outline: 1.5px dashed oklch(var(--accent) / 0.6);
+  outline-offset: 3px;
+}
+:root[data-environment="autumn"] :is(.btn-primary, .btn-secondary):focus-visible {
+  outline: 2px solid oklch(var(--accent));
+}

@@ -1,81 +1,59 @@
-# Mohammad's Portfolio
+# Mohammad Pakkir Mydeen: portfolio
 
-Welcome to my personal portfolio website! This project showcases my skills, projects, and experiences as a developer.
+My portfolio as a place to explore: six environments with their own land, animals, type and buttons, and 3D avatars. Live at https://mohammad-pakkir-mydeen.github.io/portfolio-site/
 
-## Features
+Built with React, TypeScript, Vite, Tailwind CSS and React Three Fiber.
 
-- Interactive 3D elements using React Three Fiber
-- Smooth animations with Framer Motion
-- Responsive design with Tailwind CSS
-- Modern UI components with Lucide React icons
-
-## Technologies Used
-
-- React 18
-- TypeScript
-- Vite
-- Tailwind CSS
-- Three.js
-- Framer Motion
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js (v18 or later)
-- npm or yarn
-
-### Installation
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/mohammad-pakkir-mydeen/mohammad-portfolio.git
-   ```
-
-2. Navigate to the project directory:
-   ```bash
-   cd mohammad-portfolio
-   ```
-
-3. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-### Running the Development Server
+## Run it
 
 ```bash
+npm install
 npm run dev
 ```
 
-### Building for Production
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the site for development |
+| `npm run build` | Checks the types and builds into `dist` |
+| `npm run preview` | Shows the built site |
+| `npm test` | Checks the rules of the Lab, the environments and the pages |
+| `npm run specs` | Checks the OpenSpec files |
 
-```bash
-npm run build
-```
+A push to `main` publishes the site. Pull requests are only built.
 
-### Previewing the Production Build
+## Where things are
 
-```bash
-npm run preview
-```
+| Folder | Contents |
+|---|---|
+| `src/content` | All text and facts: jobs, projects, skills. Change the page's words here. |
+| `src/sections` | One folder per page |
+| `src/pages.ts` | Addresses, loading and changing of the pages |
+| `src/world` | The land, the animals and the weather behind the pages |
+| `src/environments.css` | Colours, type, cards and buttons of every environment |
+| `src/lab` | The rules of the Lab simulations, without any drawing |
+| `src/trace` | Follows the visit for the trace at the end. Nothing is stored or sent |
+| `src/desk` | Terminal, command menu, inspector and their windows |
+| `src/scenes` | Everything 3D |
+| `src/components` | Parts used by several sections |
+| `src/hooks` | Small React helpers |
+| `src/assets/models` | The 3D avatars, already shrunk for the web |
+| `openspec` | How the site should behave, and changes in progress |
 
-## Deployment
+## Changing an environment
 
-This project is set up for easy deployment to GitHub Pages. The deployment workflow is configured in GitHub Actions.
+- Its colours, for evening and day, and the look of its cards: `src/environments.css`.
+- What stands on its land and which animals live there: `src/world/lands`. The shapes are in `src/world/draw.ts`.
+- Its typeface is imported in `src/main.tsx`. Browsers only download the one in use.
+- The mountain and the 3D light have their own colours in `src/scenes/climb/climates.ts` and `src/scenes/ThemeLights.tsx`.
 
-## Project Structure
+A new animal needs an outline in `src/assets/animals`, a line in its README, a name in `src/world/animals.ts` and a place in a land. `npm test` checks all of it.
 
-- `src/` - Main source code
-- `public/` - Static assets
-- `components/` - Reusable UI components
-- `hooks/` - Custom React hooks
-- `assets/` - Media files
+## Keeping it fast
 
-## Contributing
+- Only the first page comes with the site. The others load in the background and stay in memory.
+- The land is a few large paths, and only whole layers and animals move, so nothing is drawn again while it moves.
 
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## License
-
-This project is open source and available under the [MIT License](LICENSE).
+- Text never waits for 3D. A scene goes inside `SceneSlot`, loaded with `React.lazy`, so it loads near the screen and pauses off screen.
+- Every scene uses `SceneCanvas`. Do not create a `Canvas` anywhere else.
+- Nothing is loaded from other websites, so no drei `Environment` presets.
+- Shrink a new avatar first with `scripts/optimize-models.mjs`. The steps are at the top of that file.

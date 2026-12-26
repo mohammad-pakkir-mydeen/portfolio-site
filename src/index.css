@@ -2,73 +2,399 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  color-scheme: light;
-  --canvas: 255 253 250;
-  --canvas-soft: 248 245 241;
-  --panel: 255 255 255;
-  --panel-raised: 250 246 242;
-  --panel-border: 224 216 211;
-  --ink: 35 31 32;
-  --ink-muted: 95 86 86;
-  --ink-faint: 137 124 123;
-  --accent: 180 35 47;
-  --accent-soft: 137 27 39;
-  --accent-cool: 141 31 40;
-}
-
-/* Themes change the operating environment, not just the page background. */
-[data-theme="paper"] {
-  color-scheme: light;
-  --canvas: 242 237 226;
-  --canvas-soft: 249 245 236;
-  --panel: 255 252 244;
-  --panel-raised: 247 241 229;
-  --panel-border: 211 201 185;
-  --ink: 48 43 40;
-  --ink-muted: 101 91 84;
-  --ink-faint: 143 128 116;
-  --accent: 164 78 61;
-  --accent-soft: 126 55 47;
-  --accent-cool: 142 58 47;
-}
-
-[data-theme="crimson"] {
-  --canvas: 250 245 243;
-  --canvas-soft: 244 235 234;
-  --panel: 255 250 249;
-  --panel-raised: 248 238 239;
-  --panel-border: 216 190 193;
-  --ink: 48 30 33;
-  --ink-muted: 103 72 76;
-  --ink-faint: 145 108 113;
-  --accent: 143 24 40;
-  --accent-soft: 105 18 31;
-  --accent-cool: 118 26 39;
-}
-
-[data-theme="light"] {
-  --canvas: 255 255 255;
-  --canvas-soft: 250 250 250;
-  --panel: 255 255 255;
-  --panel-raised: 247 247 247;
-  --panel-border: 229 229 229;
-  --ink: 31 35 38;
-  --ink-muted: 91 98 103;
-  --ink-faint: 144 151 155;
-  --accent: 194 50 61;
-  --accent-soft: 151 29 39;
-  --accent-cool: 154 36 44;
-}
-
 * {
-  scrollbar-color: rgb(var(--panel-border)) rgb(var(--canvas));
+  scrollbar-color: oklch(var(--panel-border)) oklch(var(--canvas));
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: rgb(var(--canvas));
-  transition: background-color 220ms ease, color 220ms ease;
+  background-color: oklch(var(--canvas));
+}
+
+body {
+  @apply text-ink font-body antialiased;
+}
+
+/* theme.ts animates the new page over the old one. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::selection {
+  background: oklch(var(--accent) / 0.35);
+  color: oklch(var(--ink));
+}
+
+:focus-visible {
+  outline: 2px solid oklch(var(--accent));
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-weight: var(--display-weight);
+}
+
+.section-container {
+  @apply mx-auto w-full max-w-content px-6 md:px-10;
+}
+
+.eyebrow {
+  @apply block font-mono text-[13px] tracking-tight text-accent;
+}
+
+.h2 {
+  @apply font-display text-3xl text-ink md:text-5xl md:leading-[1.08];
+  letter-spacing: var(--display-spacing);
+}
+
+.body-lead {
+  @apply text-base leading-relaxed text-ink-muted md:text-lg;
+}
+
+/* --mx, --my, --tilt-x and --tilt-y are set by components/CursorLight.tsx. */
+.card-surface {
+  @apply relative overflow-hidden rounded-card border border-panel-border bg-panel shadow-card;
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-surface::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  content: "";
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), oklch(var(--accent) / 0.16), transparent 70%);
+  transition: opacity 260ms ease;
+}
+
+.card-surface:hover {
+  border-color: oklch(var(--accent) / 0.5);
+}
+
+.card-surface:hover::before {
+  opacity: 1;
+}
+
+[data-tilt] {
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+}
+
+.btn-primary,
+.btn-secondary {
+  @apply inline-flex items-center gap-2 rounded-control px-6 py-3 text-sm font-medium;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-primary {
+  @apply bg-accent text-canvas;
+}
+
+.btn-primary:hover {
+  @apply bg-accent-cyan;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  @apply border border-panel-border bg-panel text-ink;
+}
+
+.btn-secondary:hover {
+  @apply border-accent bg-panel-raised;
+  transform: translateY(-2px);
+}
+
+.btn-primary:active,
+.btn-secondary:active {
+  transform: scale(0.97);
+}
+
+.tag-chip {
+  @apply inline-flex items-center gap-1.5 rounded-control border border-panel-border bg-panel px-3 py-1 text-xs text-ink-muted;
+}
+
+/* Headings light up word by word while they scroll in. Browsers without scroll timelines show them plain. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lit-word {
+      animation: light-up linear both;
+      animation-timeline: view();
+      animation-range: entry calc(20% + var(--i) * 6%) cover calc(18% + var(--i) * 1.6%);
+    }
+    .scroll-progress {
+      animation: grow-x linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+.scroll-progress {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@keyframes light-up {
+  from {
+    opacity: 0.18;
+  }
+}
+
+@keyframes grow-x {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Hero name: every letter rises on its own. */
+.rise-letter {
+  display: inline-block;
+  animation: rise 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 18ms);
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(0.5em) rotate(5deg);
+    opacity: 0;
+  }
+}
+
+/* The static name waits as long as the opening animation may still start (SLOW_START_MS). */
+[data-deep] .static-hero {
+  display: none;
+}
+.static-hero {
+  animation: count-fade 1ms var(--wait, 500ms) both;
+}
+[data-shown] .static-hero {
+  animation: none;
+}
+/* The sky of the environment, until its landscape has loaded. */
+.static-hero::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background: linear-gradient(rgb(var(--sky-top)), rgb(var(--sky-mid)) 58%, rgb(var(--sky-low)) 86%);
+}
+
+[data-late] :is(.rise-letter, .animate-fade-up) {
+  animation: none;
+  opacity: 1;
+}
+
+@keyframes count-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* App.tsx: every page comes in from the side it lies on. A hidden page has no animation, so this starts when it is shown. */
+.page {
+  animation: page-on 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-way="back"] .page {
+  animation-name: page-back;
+}
+:root:not([data-way]) .page {
+  animation: none;
+}
+@keyframes page-on {
+  from {
+    transform: translateX(48px);
+    opacity: 0;
+  }
+}
+@keyframes page-back {
+  from {
+    transform: translateX(-48px);
+    opacity: 0;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 550ms ease var(--delay), transform 550ms cubic-bezier(0.16, 1, 0.3, 1) var(--delay);
+}
+.reveal[data-seen] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Small laptops: the first page still fits, with the pictures to choose an environment. */
+@media (min-width: 1024px) and (max-height: 800px) {
+  .hero {
+    padding-top: 4.6rem;
+  }
+  .hero .body-lead {
+    max-width: none; /* One line. */
+    white-space: nowrap;
+    font-size: 1rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 8.6vh, 4.4rem);
+  }
+  .hero :is(p, .mt-8) {
+    margin-top: 0.9rem;
+    margin-bottom: 0;
+  }
+  .hero h1 {
+    margin-top: 0.9rem;
+  }
+}
+
+/* A part of a card that opens to its own height. */
+.unfold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.unfold > * {
+  min-height: 0;
+}
+.unfold[data-open] {
+  grid-template-rows: 1fr;
+}
+
+.pager-dot {
+  position: relative;
+  display: grid;
+  width: 24px;
+  height: 34px;
+  place-items: center;
+}
+.pager-dot::before {
+  width: 7px;
+  height: 7px;
+  content: "";
+  background: oklch(var(--ink-faint));
+  border-radius: 99px;
+  transition: width 260ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms ease;
+}
+.pager-dot:hover::before {
+  background: oklch(var(--ink));
+}
+.pager-dot[aria-current]::before {
+  width: 20px;
+  background: oklch(var(--accent));
+}
+.pager-name {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  padding: 4px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  color: oklch(var(--ink));
+  background: oklch(var(--panel));
+  border: 1px solid oklch(var(--panel-border));
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.pager-dot:is(:hover, :focus-visible) .pager-name {
+  opacity: 1;
+}
+
+.next-page {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+  width: 100%;
+  padding: 24px 28px;
+  text-align: left;
+  background: oklch(var(--panel));
+  border: 1px solid oklch(var(--panel-border));
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  transition: border-color 200ms ease;
+}
+
+.next-page:hover {
+  border-color: oklch(var(--accent));
+}
+
+/* components/EnvelopeIntro.tsx: 1.5 seconds in one go. */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: oklch(var(--canvas));
+  animation: intro-leave 260ms 1240ms ease both;
+}
+.intro > * {
+  grid-area: 1 / 1;
+}
+.intro-envelope {
+  animation: pop 300ms cubic-bezier(0.16, 1, 0.3, 1), intro-shrink 260ms 620ms ease-in both;
+}
+.intro-flap {
+  transform-origin: 50% 60px;
+  transform-box: view-box;
+  animation: intro-open 380ms 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.intro-name {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 9vw, 7rem);
+  font-weight: var(--display-weight);
+  line-height: 1;
+  text-align: center;
+  color: oklch(var(--ink));
+  animation: intro-name 620ms 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes intro-leave {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes intro-shrink {
+  to {
+    opacity: 0;
+    transform: translateY(60px) scale(0.7);
+  }
+}
+@keyframes intro-open {
+  to {
+    transform: rotateX(180deg);
+  }
+}
+@keyframes intro-name {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.2);
+  }
+}
+
+/* Inspector: draws the parts of the page and names their source folder. */
+[data-inspect] main [data-source] {
+  outline: 1px dashed oklch(var(--accent) / 0.8);
+  outline-offset: -8px;
+}
+
+[data-inspect] main [data-source]::after {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 20;
+  padding: 2px 8px;
+  content: attr(data-source);
+  font: 11px "JetBrains Mono Variable", monospace;
+  color: oklch(var(--canvas));
+  background: oklch(var(--accent));
+}
+
+[data-inspect] main .card-surface {
+  outline: 1px solid oklch(var(--accent-cool) / 0.6);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -79,177 +405,15 @@ html {
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
   }
-}
-
-body {
-  @apply bg-canvas text-ink font-body antialiased;
-  background-image:
-    linear-gradient(rgb(var(--ink) / 0.018) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(var(--ink) / 0.018) 1px, transparent 1px),
-    radial-gradient(ellipse 70% 45% at 18% 0%, rgb(var(--accent) / 0.08), transparent 60%);
-  background-size: 48px 48px, 48px 48px, auto;
-  background-attachment: fixed;
-  transition: background-color 220ms ease, color 220ms ease;
-}
-
-body::after {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  content: "";
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
-  mix-blend-mode: soft-light;
-  transition: opacity 220ms ease;
-}
-
-[data-theme="paper"] body::after {
-  opacity: 0.055;
-  mix-blend-mode: multiply;
-}
-
-[data-theme="red-white"] body::after,
-[data-theme="crimson"] body::after {
-  opacity: 0.025;
-}
-
-[data-theme="light"] body::after {
-  opacity: 0.012;
-}
-
-.theme-switch {
-  border-radius: 3px;
-  background: rgb(var(--panel) / 0.85);
-}
-
-.theme-panel {
-  border-radius: 5px;
-  background: rgb(var(--panel) / 0.96);
-  backdrop-filter: blur(12px);
-}
-
-.theme-slider {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 25%;
-  border: 1px solid rgb(var(--accent) / 0.65);
-  background: rgb(var(--accent) / 0.11);
-  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-::selection {
-  background: rgb(var(--accent) / 0.35);
-  color: rgb(var(--ink));
-}
-
-:focus-visible {
-  outline: 2px solid rgb(var(--accent));
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-.section-container {
-  @apply mx-auto w-full max-w-content px-6 md:px-10;
-  transform-style: preserve-3d;
-}
-
-.eyebrow {
-  @apply font-mono text-[13px] tracking-tight text-accent-indigo;
-  transform: translateZ(28px);
-  transform-style: preserve-3d;
-  display: block;
-}
-
-.h2 {
-  @apply font-display text-3xl md:text-4xl font-semibold text-ink tracking-tight;
-  transform: translateZ(35px);
-  transform-style: preserve-3d;
-}
-
-.body-lead {
-  @apply text-ink-muted text-base md:text-lg leading-relaxed;
-  transform: translateZ(24px);
-  transform-style: preserve-3d;
-}
-
-.card-surface {
-  @apply bg-panel border border-panel-border rounded-lg shadow-card;
-  /* No overflow:hidden here — it flattens preserve-3d and kills 3D depth on children */
-  transform: translateZ(55px);
-  transform-style: preserve-3d;
-  will-change: transform;
-  transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease, transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.card-surface:hover {
-  transform: translateZ(80px) translateY(-3px);
-  box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset, 0 32px 64px -20px rgba(0,0,0,0.28);
-}
-
-.btn-primary {
-  @apply inline-flex items-center gap-2 rounded-full bg-ink text-canvas px-6 py-3 font-medium text-sm;
-  transform: translateZ(42px);
-  transform-style: preserve-3d;
-  transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.btn-primary:hover {
-  @apply bg-accent-cyan shadow-glow;
-  transform: translateZ(65px) scale(1.02);
-}
-
-.btn-secondary {
-  @apply inline-flex items-center gap-2 rounded-md border border-panel-border bg-panel px-6 py-3 font-medium text-sm text-ink;
-  transform: translateZ(36px);
-  transform-style: preserve-3d;
-  transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.btn-secondary:hover {
-  @apply border-accent-indigo/60 bg-panel-raised;
-  transform: translateZ(58px) scale(1.02);
-}
-
-.tag-chip {
-  @apply inline-flex items-center gap-1.5 rounded-full border border-panel-border bg-panel px-3 py-1 text-xs text-ink-muted;
-  transform: translateZ(22px);
-  transform-style: preserve-3d;
-}
-
-/* Spatial Z-depth utility classes for explicit hierarchy */
-.spatial-layer-base {
-  transform: translateZ(15px);
-  transform-style: preserve-3d;
-}
-
-.spatial-layer-mid {
-  transform: translateZ(48px);
-  transform-style: preserve-3d;
-}
-
-.spatial-layer-front {
-  transform: translateZ(75px);
-  transform-style: preserve-3d;
-}
-
-/* Sections must always propagate 3d to children */
-section {
-  transform-style: preserve-3d;
-}
-
-/* thin custom scrollbar for webkit */
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: rgb(var(--canvas));
-}
-::-webkit-scrollbar-thumb {
-  background: rgb(var(--accent) / 0.65);
-  border-radius: 8px;
+  [data-tilt] {
+    transform: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
