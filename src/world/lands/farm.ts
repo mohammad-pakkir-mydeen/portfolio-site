@@ -25,6 +25,7 @@ const farm: Land = {
     { kind: "sails", on: 1, x: 1900, up: 153, size: 134 },
     { kind: "tractor", on: 1, x: 1350, up: 0, size: 62 },
   ],
+  vehicles: [{ kind: "pickup", on: 2, from: 1060, to: 1760, size: 122, seconds: 42, delay: -4 }],
   creatures: [
     { animal: "rooster", on: 2, x: 365, size: 46, left: true, move: { kind: "breathe" } },
     { animal: "cow", on: 2, x: 40, size: 124, move: { kind: "breathe" } },

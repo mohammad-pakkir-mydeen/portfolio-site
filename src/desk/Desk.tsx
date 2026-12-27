@@ -64,8 +64,9 @@ export default function Desk() {
 
 function FoundButton() {
   const found = foundStore.use().length;
+  const open = useDesk().includes("guide");
   return (
-    <DockButton label={`Animals: ${found} of ${animalNames.length} found`} onClick={() => openDesk("guide")}>
+    <DockButton label={`Animals: ${found} of ${animalNames.length} found`} onClick={() => (open ? closeDesk("guide") : openDesk("guide"))}>
       <PawPrint size={18} />
       {found > 0 && <span className="absolute -right-1 -top-1.5 rounded-full bg-accent px-1.5 text-[10px] font-semibold leading-4 text-canvas">{found}</span>}
     </DockButton>

@@ -15,7 +15,15 @@ const ocean: Land = {
       put: [[kelp, 40, 330], [kelp, 82, 250], [kelp, 760, 260], [kelp, 1480, 340], [kelp, 1530, 260], [kelp, 2200, 320], [kelp, 2950, 330], [kelp, 3010, 240]],
     },
   ],
-  things: [{ kind: "beam", on: 0, x: 1010, up: 122, size: 420 }],
+  things: [{ kind: "beam", on: 0, x: 1010, up: 122, size: 420 }, { kind: "wreck", on: 2, x: 1660, up: -6, size: 460 }],
+  vessels: [
+    { kind: "liner", up: 112, size: 560, seconds: 150, delay: -62, pages: [0, 0] },
+    { kind: "boat", up: 118, size: 250, seconds: 90, delay: -20, pages: [0, 0] },
+    { kind: "boat", y: 24, size: 300, seconds: 70, delay: -24, pages: [1, 3] },
+    { kind: "diver", y: 40, size: 130, left: true, seconds: 58, delay: -20, pages: [2, 5] },
+    { kind: "boat", y: 34, size: 380, left: true, seconds: 84, delay: -32, pages: [5, 7] },
+    { kind: "diver", y: 50, size: 170, seconds: 66, delay: -26, pages: [7, 8] },
+  ],
   creatures: [
     { animal: "dolphin", on: "air", x: 47, y: 72, size: 120, move: { kind: "leap", seconds: 9 }, pages: [0, 0] },
     { animal: "dolphin", on: "air", x: 82, y: 74, size: 88, move: { kind: "leap", seconds: 11 }, pages: [0, 0] },

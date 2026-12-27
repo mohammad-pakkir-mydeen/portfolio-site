@@ -217,6 +217,30 @@ h3,
   }
 }
 
+/* In one scroll the mountain fades into the pages above and below it. */
+[data-view="scroll"] #climb {
+  --edge: 160px;
+  mask-image: linear-gradient(transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent);
+}
+
+/* The field guide is open: the page steps aside, and only the land is there. */
+main,
+footer,
+.pager {
+  transition: opacity 350ms ease, visibility 350ms;
+}
+[data-looking] :is(main, footer, .pager) {
+  visibility: hidden;
+  opacity: 0;
+}
+[data-looking] main * {
+  visibility: inherit !important;
+}
+[data-looking],
+[data-looking] body {
+  overflow: hidden;
+}
+
 .reveal {
   opacity: 0;
   transform: translateY(18px);

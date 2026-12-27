@@ -27,8 +27,8 @@ A push to `main` publishes the site. Pull requests are only built.
 |---|---|
 | `src/content` | All text and facts: jobs, projects, skills. Change the page's words here. |
 | `src/sections` | One folder per page |
-| `src/pages.ts` | Addresses, loading and changing of the pages |
-| `src/world` | The land, the animals and the weather behind the pages |
+| `src/pages.ts` | Addresses, loading and changing of the pages, and the view with all of them in one scroll |
+| `src/world` | The land, the animals, the ships and cars, and the weather behind the pages. `look.ts` is the walk through it with the field guide |
 | `src/environments.css` | Colours, type, cards and buttons of every environment |
 | `src/lab` | The rules of the Lab simulations, without any drawing |
 | `src/trace` | Follows the visit for the trace at the end. Nothing is stored or sent |

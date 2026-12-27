@@ -28,3 +28,18 @@ A bar with the page before, the next page and all pages SHALL be reachable on ev
 #### Scenario: End of a page
 - **WHEN** the visitor reaches the end of a page
 - **THEN** a link to the next page is there
+
+### Requirement: One scroll as a choice
+A visitor SHALL be able to choose between one page at a time and all pages in one scroll. The choice SHALL be kept for the next visit. Addresses, menu, page bar, arrow keys and back button SHALL work in both.
+
+#### Scenario: Change the view
+- **WHEN** the visitor changes the view while reading a page
+- **THEN** the same place of the same page stays on screen
+
+#### Scenario: Read in one scroll
+- **WHEN** the visitor scrolls from one page into the next
+- **THEN** the menu, the address and the land follow
+
+#### Scenario: Jump in one scroll
+- **WHEN** the visitor chooses Experience on the first page
+- **THEN** Experience appears at once, without scrolling through the climb

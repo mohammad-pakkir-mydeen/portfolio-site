@@ -5,8 +5,11 @@ import { animalUrl } from "./animals";
 import { HEIGHT, WIDTH } from "./draw";
 import type { Creature, Move, Thing } from "./land";
 import { drawn, loadLand, type DrawnLand } from "./lands";
+import { lookStore } from "./look";
 import Sparks from "./Sparks";
 import Things from "./Things";
+import Vehicles from "./Vehicles";
+import Vessel from "./Vessel";
 import "./world.css";
 
 const moveStyle = (move: Move = { kind: "breathe" }): CSSProperties =>
@@ -27,6 +30,7 @@ function Animal({ creature, land }: { creature: Creature; land: DrawnLand }) {
   return (
     <div
       className={`creature ${on === "air" ? "in-air" : ""} ${move?.kind ?? "breathe"}`}
+      data-creature={land.creatures.indexOf(creature)}
       data-left={left || undefined}
       data-pages={pages && Array.from({ length: pages[1] - pages[0] + 1 }, (_, i) => pages[0] + i).join(" ")}
       style={{ ...place, ...moveStyle(move), "--size": size } as CSSProperties}
@@ -60,6 +64,7 @@ const Layers = memo(function Layers({ land }: { land: DrawnLand }) {
               {glow && <path className="land-glow" d={glow} />}
             </svg>
             <Things things={things} grounds={land.grounds} />
+            <Vehicles vehicles={(land.vehicles ?? []).filter((vehicle) => vehicle.on === i)} ground={land.grounds[i]} />
             {animals.map((creature, j) => (
               <Animal key={j} creature={creature} land={land} />
             ))}
@@ -67,6 +72,7 @@ const Layers = memo(function Layers({ land }: { land: DrawnLand }) {
         );
       })}
       <div className="air">
+        {land.vessels?.map((boat, i) => <Vessel key={i} boat={boat} />)}
         {land.creatures
           .filter((creature) => creature.on === "air")
           .map((creature, j) => (
@@ -135,7 +141,8 @@ export default function World() {
     return () => void (current = false);
   }, [environment]);
 
-  const index = pageIds.indexOf(page);
+  const looking = lookStore.use();
+  const index = looking ?? pageIds.indexOf(page);
   const land = drawn[environment];
   return (
     <>

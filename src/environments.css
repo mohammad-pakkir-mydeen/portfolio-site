@@ -12,11 +12,11 @@
 
 :root[data-theme="night"] {
   color-scheme: dark;
-  --canvas: 0.17 var(--tint) var(--hue);
-  --canvas-soft: 0.19 var(--tint) var(--hue);
-  --panel: 0.22 var(--tint) var(--hue);
-  --panel-raised: 0.275 calc(var(--tint) * 1.15) var(--hue);
-  --panel-border: 0.42 calc(var(--tint) * 1.4) var(--hue);
+  --canvas: 0.2 var(--tint) var(--hue);
+  --canvas-soft: 0.22 var(--tint) var(--hue);
+  --panel: 0.24 var(--tint) var(--hue);
+  --panel-raised: 0.3 calc(var(--tint) * 1.15) var(--hue);
+  --panel-border: 0.45 calc(var(--tint) * 1.3) var(--hue);
   --ink: 0.97 0.012 var(--hue);
   --ink-muted: 0.84 0.026 var(--hue);
   --ink-faint: 0.77 0.03 var(--hue);
@@ -28,10 +28,10 @@
 }
 :root[data-theme="day"] {
   color-scheme: light;
-  --canvas: 0.965 0.018 var(--hue);
-  --canvas-soft: 0.975 0.012 var(--hue);
-  --panel: 0.99 0.007 var(--hue);
-  --panel-raised: 0.955 0.018 var(--hue);
+  --canvas: 0.955 0.034 var(--hue);
+  --canvas-soft: 0.965 0.026 var(--hue);
+  --panel: 0.985 0.012 var(--hue);
+  --panel-raised: 0.94 0.034 var(--hue);
   --panel-border: 0.82 0.035 var(--hue);
   --ink: 0.24 0.03 var(--hue);
   --ink-muted: 0.36 0.035 var(--hue);
@@ -46,8 +46,8 @@
 
 /* Colours of the land */
 [data-environment="forest"] {
-  --hue: 165;
-  --tint: 0.032;
+  --hue: 158;
+  --tint: 0.056;
   --accent-hue: 128;
   --second-hue: 92;
   --vivid: 0.17;
@@ -64,33 +64,34 @@
   --lamp: 255 214 120;
   --flake: 236 240 140;
 }
+/* Its golden hour. Night is blue in the winter and turquoise in the sea, so that no two places look alike. */
 [data-environment="farm"] {
-  --hue: 262;
-  --tint: 0.045;
+  --hue: 82;
+  --tint: 0.05;
   --accent-hue: 85;
   --second-hue: 135;
   --vivid: 0.155;
-  --sky-top: 17 24 62;
-  --sky-mid: 66 62 116;
-  --sky-low: 250 183 106;
+  --sky-top: 58 44 40;
+  --sky-mid: 142 98 58;
+  --sky-low: 255 204 104;
   --sun: 255 214 130;
   --sun-strength: 1;
-  --stars: 0.35;
-  --land-1: 126 98 92;
-  --land-2: 72 56 66;
-  --land-3: 26 24 42;
-  --land-light: 214 160 112;
+  --stars: 0.1;
+  --land-1: 166 126 58;
+  --land-2: 104 74 36;
+  --land-3: 40 29 16;
+  --land-light: 236 190 110;
   --lamp: 255 206 110;
   --flake: 255 218 150;
 }
 [data-environment="ocean"] {
-  --hue: 222;
-  --tint: 0.045;
+  --hue: 208;
+  --tint: 0.062;
   --accent-hue: 196;
   --second-hue: 90;
   --vivid: 0.12;
-  --sky-top: 8 24 58;
-  --sky-mid: 18 66 104;
+  --sky-top: 6 34 66;
+  --sky-mid: 14 86 116;
   --sky-low: 245 190 140;
   --sun: 255 226 170;
   --sun-strength: 0.95;
@@ -101,15 +102,15 @@
   --land-light: 226 160 130;
   --lamp: 255 224 150;
   --flake: 160 232 240;
-  --water-top: 16 90 118;
-  --water-low: 6 44 76;
+  --water-top: 14 106 122;
+  --water-low: 4 52 78;
   --water-deep: 1 8 22;
 }
 [data-environment="desert"] {
-  --hue: 335;
-  --tint: 0.045;
-  --accent-hue: 62;
-  --second-hue: 10;
+  --hue: 342;
+  --tint: 0.07;
+  --accent-hue: 2;
+  --second-hue: 66;
   --vivid: 0.15;
   --sky-top: 30 17 52;
   --sky-mid: 104 44 88;
@@ -125,14 +126,14 @@
   --flake: 255 186 130;
 }
 [data-environment="winter"] {
-  --hue: 258;
-  --tint: 0.04;
+  --hue: 272;
+  --tint: 0.052;
   --accent-hue: 232;
   --second-hue: 165;
   --vivid: 0.105;
-  --sky-top: 8 16 46;
-  --sky-mid: 30 62 112;
-  --sky-low: 150 196 226;
+  --sky-top: 14 14 48;
+  --sky-mid: 48 58 118;
+  --sky-low: 176 196 236;
   --sun: 236 244 255;
   --sun-strength: 0.7;
   --stars: 0.9;
@@ -144,8 +145,8 @@
   --flake: 255 255 255;
 }
 [data-environment="autumn"] {
-  --hue: 32;
-  --tint: 0.032;
+  --hue: 30;
+  --tint: 0.06;
   --accent-hue: 50;
   --second-hue: 85;
   --vivid: 0.165;
@@ -211,6 +212,7 @@
 [data-theme="day"] [data-environment="desert"] {
   --hue: 65;
   --accent-hue: 45;
+  --second-hue: 10;
   --sky-top: 172 212 224;
   --sky-mid: 226 232 220;
   --sky-low: 255 232 194;
@@ -237,6 +239,7 @@
 }
 [data-theme="day"][data-environment="autumn"],
 [data-theme="day"] [data-environment="autumn"] {
+  --accent-hue: 22;
   --sky-top: 214 224 224;
   --sky-mid: 244 232 212;
   --sky-low: 255 230 186;

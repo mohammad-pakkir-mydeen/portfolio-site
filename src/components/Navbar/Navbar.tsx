@@ -3,6 +3,7 @@ import { FileText, Menu, X } from "lucide-react";
 import { nav } from "../../content";
 import { openDesk } from "../../desk/store";
 import { goTo, loadPage, usePage } from "../../pages";
+import ViewSwitch from "../ViewSwitch";
 import LookMenu from "./LookMenu";
 
 const ResumeModal = lazy(() => import("./ResumeModal"));
@@ -106,6 +107,7 @@ export default function Navbar() {
           {open && (
             <div className="section-container mt-2 animate-pop xl:hidden">
               <div className="flex flex-col gap-1 rounded-card border border-panel-border bg-canvas/95 p-3 shadow-card backdrop-blur-md">
+                <ViewSwitch className="mb-1 border-b border-panel-border pb-2" onPick={() => setOpen(false)} />
                 {nav.map((item) => (
                   <button
                     key={item.id}

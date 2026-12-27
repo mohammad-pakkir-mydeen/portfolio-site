@@ -13,6 +13,7 @@ const autumn: Land = {
       put: [[bareTree, 70, 300], [rock, 610, 44], [bareTree, 980, 260], [roundTree, 1560, 270], [bareTree, 2080, 300], [roundTree, 2640, 250], [bareTree, 3080, 310]],
     },
   ],
+  vehicles: [{ kind: "train", on: 1, from: -420, to: 3500, size: 104, seconds: 120, delay: -28 }],
   creatures: [
     { animal: "squirrel", on: 2, x: 350, size: 60, left: true, move: { kind: "breathe" } },
     { animal: "squirrel", on: 2, x: 750, size: 62, move: { kind: "breathe" } },

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useEnvironment, type EnvironmentName } from "../environment";
 import { animals, animalNames, type AnimalName } from "./animals";
 import { find, foundStore } from "./found";
+import { markedStore, unmark } from "./look";
 
 const MAX_LIVE = 40;
 /** The cursor leaves something behind every this many pixels. */
@@ -21,14 +22,22 @@ const paths: Record<EnvironmentName, (angle: number, reach: number) => [number, 
 /** Clicks on these are not meant for the landscape behind them. */
 const solid = "a, button, input, textarea, label, dialog, nav, .card-surface, [role=dialog], [role=menu]";
 
-/** The animal at this point. The landscape lies behind the page and gets no events, so its places are compared. */
+/** The animal at this point. The landscape lies behind the page and gets no events, so its places are compared.
+ *  Where several lie over each other it is the one with the ring, or the one whose middle is nearest for its size. */
 function animalAt(x: number, y: number, room = 6) {
+  let nearest: HTMLElement | null = null;
+  let distance = Infinity;
   for (const node of document.querySelectorAll<HTMLElement>(".world [data-animal]")) {
     const box = node.getBoundingClientRect();
     if (x < box.left - room || x > box.right + room || y < box.top - room || y > box.bottom + room) continue;
-    if (box.width && getComputedStyle(node.closest(".creature")!).visibility !== "hidden") return node;
+    if (!box.width || getComputedStyle(node.closest(".creature")!).visibility === "hidden") continue;
+    if (node.dataset.marked !== undefined) return node;
+    const away = Math.hypot(x - box.left - box.width / 2, y - box.top - box.height / 2) / box.width;
+    if (away >= distance) continue;
+    nearest = node;
+    distance = away;
   }
-  return null;
+  return nearest;
 }
 
 /** The land answers the visitor: a press throws up leaves, snow or sand, the cursor stirs the air, and animals can be found. */
@@ -87,6 +96,7 @@ export default function Sparks() {
       const touched = animalAt(x, y, event.pointerType === "mouse" ? 6 : 16);
       if (!touched) return;
       const name = touched.dataset.animal as AnimalName;
+      if (markedStore.get() === name) unmark();
       setLabel({ name, x: Math.max(90, Math.min(innerWidth - 90, x)), y: Math.max(110, y - 26), isNew: find(name) });
       if (calm) return;
       // It jumps up in surprise. A click does not wait for the end of the jump before.

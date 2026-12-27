@@ -14,6 +14,11 @@ const desert: Land = {
       rows: [(at) => grass(0, WIDTH, 60, 20, false, 9, at)],
     },
   ],
+  vehicles: [
+    { kind: "jeep", on: 1, from: 250, to: 1330, size: 66, seconds: 46 },
+    { kind: "jeep", on: 2, from: 1040, to: 1980, size: 132, seconds: 40, delay: -6 },
+    { kind: "jeep", on: 1, from: 1560, to: 2560, size: 62, seconds: 50 },
+  ],
   creatures: [
     { animal: "fennec", on: 2, x: 345, size: 68, left: true, move: { kind: "breathe" } },
     { animal: "camel", on: 1, x: 300, size: 78, group: [[1.15, 0.02], [2.35, -0.02]], move: { kind: "walk", by: 420, seconds: 70 } },

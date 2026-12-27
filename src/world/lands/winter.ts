@@ -16,6 +16,10 @@ const winter: Land = {
     { kind: "smoke", on: 2, x: 596, up: 100, size: 46 },
     { kind: "smoke", on: 2, x: 2258, up: 105, size: 48 },
   ],
+  vehicles: [
+    { kind: "snowmobile", on: 1, from: 230, to: 1250, size: 54, seconds: 34 },
+    { kind: "snowmobile", on: 2, from: 1010, to: 1900, size: 100, seconds: 30, delay: -5 },
+  ],
   creatures: [
     { animal: "reindeer", on: 2, x: 315, size: 104, left: true, move: { kind: "breathe" } },
     { animal: "reindeer", on: 2, x: 775, size: 128, move: { kind: "breathe" } },

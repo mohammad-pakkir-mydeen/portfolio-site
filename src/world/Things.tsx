@@ -17,6 +17,16 @@ const drawings: Record<Thing["kind"], JSX.Element | null> = {
       <path d="M34 34a24 24 0 1 0 .1 0ZM34 50a8 8 0 1 1-.1 0ZM98 52a15 15 0 1 0 .1 0ZM98 62a5 5 0 1 1-.1 0Z" fillRule="evenodd" />
     </svg>
   ),
+  // The ship on the surface, long after. It broke in two.
+  wreck: (
+    <svg viewBox="0 0 420 170">
+      <path
+        d="M6 170 30 88 88 82 92 62 112 60 96 6 101 4 120 59 182 52 188 70 250 62 262 80 246 94 270 106 250 124 264 170ZM300 170 316 116 350 106 372 124 398 100 414 120 406 170ZM58 104a6 6 0 1 0 .1 0ZM90 100a6 6 0 1 0 .1 0ZM122 96a6 6 0 1 0 .1 0ZM154 92a6 6 0 1 0 .1 0ZM186 88a6 6 0 1 0 .1 0ZM52 130a6 6 0 1 0 .1 0ZM88 126a6 6 0 1 0 .1 0ZM124 122a6 6 0 1 0 .1 0ZM160 118a6 6 0 1 0 .1 0ZM340 132a6 6 0 1 0 .1 0ZM372 138a6 6 0 1 0 .1 0Z"
+        fillRule="evenodd"
+      />
+      <path d="M272 170 262 146 296 134 306 160Z" />
+    </svg>
+  ),
   beam: null,
   smoke: (
     <>

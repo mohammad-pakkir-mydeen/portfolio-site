@@ -29,6 +29,22 @@
   background-size: 420px 300px;
 }
 
+/* Northern lights */
+[data-environment="winter"] .stars {
+  opacity: 1;
+}
+[data-environment="winter"][data-theme="night"] .stars::after {
+  position: absolute;
+  inset: 4% -10% -8%;
+  content: "";
+  background: radial-gradient(60% 26% at 26% 44%, rgb(74 240 176 / 0.5), transparent), radial-gradient(48% 20% at 62% 30%, rgb(90 226 214 / 0.42), transparent),
+    radial-gradient(44% 22% at 88% 52%, rgb(150 120 255 / 0.4), transparent);
+  transform: skewY(-9deg);
+}
+[data-environment="winter"][data-theme="day"] .stars {
+  opacity: 0;
+}
+
 /* It wanders to the left and sinks while the visitor goes through the pages. */
 .sun {
   position: absolute;
@@ -50,15 +66,15 @@
   height: calc(360 * var(--u));
   color: rgb(var(--land-1));
   /* A step per page, and a little with the cursor. */
-  transform: translate3d(calc((var(--page) * -60 - var(--look) * 14) * var(--u)), var(--drop), 0);
+  transform: translate3d(calc((var(--page) * -60 - (var(--look) + 0.5) * 14) * var(--u)), var(--drop), 0);
 }
 .land[data-layer="1"] {
   color: rgb(var(--land-2));
-  transform: translate3d(calc((var(--page) * -120 - var(--look) * 30) * var(--u)), var(--drop), 0);
+  transform: translate3d(calc((var(--page) * -120 - (var(--look) + 0.5) * 30) * var(--u)), var(--drop), 0);
 }
 .land:is([data-layer="2"], [data-layer="3"]) {
   color: rgb(var(--land-3));
-  transform: translate3d(calc((var(--page) * -200 - var(--look) * 56) * var(--u)), var(--drop), 0);
+  transform: translate3d(calc((var(--page) * -200 - (var(--look) + 0.5) * 56) * var(--u)), var(--drop), 0);
 }
 .land > svg {
   position: absolute;
@@ -92,13 +108,24 @@
 .veil {
   position: absolute;
   inset: 0;
-  background: linear-gradient(oklch(var(--canvas) / 0.72), oklch(var(--canvas) / 0.66) 78%, oklch(var(--canvas) / 0.3));
+  background: linear-gradient(oklch(var(--canvas) / 0.55), oklch(var(--canvas) / 0.68) 55% 76%, oklch(var(--canvas) / 0.2));
 }
 .world:not([data-home]) .sun {
   opacity: calc(var(--sun-strength) * 0.4);
 }
 .world[data-home] .veil {
   opacity: 0;
+}
+
+/* The page is away while the field guide is open, so the land is seen in full. */
+[data-looking] .world:not([data-home]) {
+  --drop: 0px;
+}
+[data-looking] .world .veil {
+  opacity: 0;
+}
+[data-looking] .world:not([data-home]) .sun {
+  opacity: var(--sun-strength);
 }
 
 /* Animals */
@@ -138,6 +165,24 @@
 }
 .creature[data-left] .creature-shape {
   scale: -1 1;
+}
+/* The field guide shows where it is. */
+[data-marked]::after {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: calc(100% + 28px);
+  aspect-ratio: 1;
+  content: "";
+  border: 3px solid oklch(var(--accent));
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px oklch(var(--canvas) / 0.55), inset 0 0 0 2px oklch(var(--canvas) / 0.45);
+  translate: -50% -50%;
+  animation: marked 900ms ease-in-out infinite alternate;
+}
+@keyframes marked {
+  from {
+    transform: scale(1.12);
+  }
 }
 [data-on-animal] body {
   cursor: pointer;
@@ -390,7 +435,7 @@
   }
 }
 [data-environment="ocean"] .world .land[data-layer="0"] {
-  transform: translate3d(calc(var(--look) * -14 * var(--u)), 0, 0);
+  transform: translate3d(calc((var(--look) + 0.5) * -14 * var(--u)), 0, 0);
 }
 [data-environment="ocean"] .world:not([data-home]) :is(.land[data-layer="0"], .sea) {
   transform: translateY(-115lvh);
@@ -427,6 +472,183 @@
 }
 .world [data-pages]:not([data-pages~="0"]) .creature-way {
   will-change: transform;
+}
+
+/* Ships and vessels */
+.vessel {
+  aspect-ratio: 2.4;
+}
+.vessel.diver {
+  aspect-ratio: 1.3;
+}
+.vessel-body {
+  height: 100%;
+  animation: float 5s ease-in-out infinite alternate;
+}
+.vessel[data-left] .vessel-body {
+  scale: -1 1;
+}
+.vessel svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: visible;
+  fill: currentColor;
+}
+.vessel-shade {
+  fill: rgb(0 16 34 / 0.28);
+}
+.vessel-lamp {
+  fill: rgb(var(--lamp));
+}
+.vessel-glare {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.8);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.vessel-screw {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: screw 0.5s linear infinite alternate;
+}
+@keyframes screw {
+  to {
+    transform: scaleY(0.25);
+  }
+}
+.vessel-beam {
+  position: absolute;
+  top: 20%;
+  left: 94%;
+  width: 95%;
+  height: 90%;
+  background: linear-gradient(90deg, rgb(var(--lamp) / 0.42), transparent);
+  clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 52%);
+}
+
+/* The liner floats on the waves and has no light in front. */
+.vessel.liner {
+  aspect-ratio: 620 / 170;
+}
+.vessel-deck {
+  fill: color-mix(in srgb, rgb(var(--land-3)), #fff 68%);
+}
+.vessel-funnel {
+  fill: rgb(204 134 70);
+}
+.vessel-rope {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+.vessel-lights {
+  fill: none;
+  stroke: rgb(var(--lamp));
+  stroke-width: 4;
+  stroke-dasharray: 4 9;
+}
+.vessel-deck ~ .vessel-lights:first-of-type {
+  stroke: currentColor;
+}
+.vessel-smoke {
+  position: absolute;
+  bottom: 88%;
+  left: 24%;
+  width: 6%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(var(--land-light));
+  opacity: 0;
+  animation: ship-smoke 9s linear infinite;
+}
+.vessel-smoke:nth-child(2) {
+  left: 37%;
+  animation-delay: -3s;
+}
+.vessel-smoke:nth-child(3) {
+  left: 50%;
+  animation-delay: -6s;
+}
+@keyframes ship-smoke {
+  12% {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 0;
+    transform: translate(-420%, -160%) scale(3.6);
+  }
+}
+.wreck {
+  aspect-ratio: 420 / 170;
+  color: color-mix(in srgb, rgb(var(--land-3)), rgb(var(--land-2)) 45%);
+}
+
+/* Cars, a snowmobile and a train. The way they take is set in Vehicles.tsx. */
+.vehicle {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  translate: -50% 0;
+  transform-origin: 50% 100%;
+}
+.vehicle svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: visible;
+  fill: currentColor;
+}
+.vehicle .lamp {
+  fill: rgb(var(--lamp));
+}
+.vehicle .shade,
+.vehicle .hub {
+  fill: rgb(var(--land-light) / 0.55);
+}
+.vehicle .arch {
+  fill: rgb(0 0 0 / 0.35);
+}
+/* Dust or snow behind the wheels, steam above the engine. */
+.puff {
+  position: absolute;
+  bottom: 0;
+  left: 2%;
+  width: 16%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(var(--land-light));
+  opacity: 0;
+  animation: puff 1.5s linear infinite;
+}
+.puff:nth-child(2) {
+  animation-delay: -0.5s;
+}
+.puff:nth-child(3) {
+  animation-delay: -1s;
+}
+.train .puff {
+  bottom: 88%;
+  left: 66%;
+  animation-duration: 3.6s;
+}
+.train .puff:nth-child(2) {
+  animation-delay: -1.2s;
+}
+.train .puff:nth-child(3) {
+  animation-delay: -2.4s;
+}
+:is([data-environment="forest"], [data-environment="farm"]) .puff {
+  display: none;
+}
+@keyframes puff {
+  15% {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 0;
+    transform: translate(-260%, -90%) scale(2.4);
+  }
 }
 
 /* What is in the air: fireflies, seeds, bubbles, sand, snow or leaves. */
@@ -594,7 +816,8 @@
 
 @media (max-width: 767px) {
   /* The feet of the animals stay above the buttons at the bottom. */
-  .world[data-home] {
+  .world[data-home],
+  [data-looking] .world:not([data-home]) {
     --drop: -6lvh;
   }
   .weather:nth-of-type(even) {
@@ -610,11 +833,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .world :is(.creature-way, .creature-shape, .thing, .thing i, .weather, svg) {
+  .world :is(.creature-way, .creature-shape, .vessel-body, .vessel-screw, .vessel-smoke, .puff, .thing, .thing i, .weather, svg) {
     animation: none !important;
   }
-  .weather,
-  .leap {
+  .weather {
     display: none;
   }
   .cross .creature-way {

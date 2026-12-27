@@ -33,23 +33,15 @@ test("world: every animal lives in its own environment and has a drawing with cr
 });
 
 test("world: every animal comes into view on some page, also on a phone", async () => {
-  // How far a layer moves per page, and what a phone shows, in units of the drawings. See world.css.
-  const step = [60, 120, 200];
-  const phone = 420;
+  const { placeToSee, STEP } = await load("/src/world/land.ts");
+  const css = readFileSync("src/world/world.css", "utf8");
+  for (const step of STEP) assert.ok(css.includes(`var(--page) * -${step} `), "the steps are those of world.css");
   for (const home of homes) {
-    const { creatures } = await landOf(home);
-    for (const name of new Set(creatures.map(({ animal }) => animal))) {
-      const visible = creatures
-        .filter(({ animal }) => animal === name)
-        .some(({ on, x, size, pages = [0, PAGES - 1] }) => {
-          if (on === "air") return true;
-          for (let page = pages[0]; page <= pages[1]; page++) {
-            const left = x - page * step[on];
-            if (left > -size * 0.3 && left < phone - size * 0.7) return true;
-          }
-          return false;
-        });
-      assert.ok(visible, `${name} in ${home}`);
+    const land = await landOf(home);
+    for (const name of new Set(land.creatures.map(({ animal }) => animal))) {
+      for (const screen of [[1920, 1080], [1440, 800], [768, 1024], [390, 844], [360, 640], [844, 390]]) {
+        assert.ok(placeToSee(land, name, 0, PAGES, ...screen), `${name} in ${home} at ${screen}`);
+      }
     }
   }
 });

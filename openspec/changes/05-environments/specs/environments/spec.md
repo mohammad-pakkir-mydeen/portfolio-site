@@ -25,6 +25,17 @@ Every animal SHALL live in one environment, SHALL react to a click or touch, and
 - **WHEN** the visitor clicks a card, link or button that lies over an animal
 - **THEN** only the card, link or button reacts
 
+### Requirement: The field guide leads to the animals
+While the field guide is open, the page SHALL step aside so that the land is free. Every animal SHALL be reachable there on every screen size, also with reduced motion.
+
+#### Scenario: Pick a picture
+- **WHEN** the visitor picks an animal in the field guide
+- **THEN** the land moves to a place where it lives, and a ring marks it until it is touched
+
+#### Scenario: Close the guide
+- **WHEN** the visitor closes the field guide
+- **THEN** the page is back at the place where it was read
+
 ### Requirement: Calm for those who ask
 The environment SHALL stand still when the visitor prefers reduced motion.
 

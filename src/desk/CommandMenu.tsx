@@ -2,7 +2,8 @@ import { ArrowRight, FileText, Github, Mountain, PawPrint, ScanSearch, SquareTer
 import { useEffect, useMemo, useRef, useState } from "react";
 import { changeEnvironment, environments } from "../environment";
 import { nav, profile } from "../content";
-import { goTo } from "../pages";
+import { views } from "../components/ViewSwitch";
+import { changeView, goTo } from "../pages";
 import { changeTheme, themes } from "../theme";
 import { resumeUrl } from "./run";
 import { closeDesk, openDesk } from "./store";
@@ -30,6 +31,7 @@ export default function CommandMenu() {
       { label: "Open the terminal", group: "Look inside", icon: SquareTerminal, run: () => openDesk("terminal") },
       { label: "Animals you found", group: "Look inside", icon: PawPrint, run: () => openDesk("guide") },
       { label: "Inspect this page", group: "Look inside", icon: ScanSearch, run: () => openDesk("inspector") },
+      ...views.map(({ id, label, icon }) => ({ label, group: "Read as", icon, run: () => void changeView(id) })),
       ...environments.map((environment) => ({ label: environment.label, group: "Environment", icon: Mountain, run: () => void changeEnvironment(environment.id) })),
       ...themes.map((theme) => ({ label: `${theme.label} light`, group: "Light", icon: SunMoon, run: () => changeTheme(theme.id) })),
       { label: "Resume", group: "Open", icon: FileText, run: () => window.open(resumeUrl, "_blank", "noopener") },

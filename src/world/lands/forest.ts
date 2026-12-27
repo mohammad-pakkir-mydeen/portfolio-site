@@ -13,6 +13,11 @@ const forest: Land = {
       put: [[pine, 30, 330], [pine, 118, 230], [rock, 640, 50], [pine, 905, 260], [pine, 1520, 340], [pine, 1590, 250], [rock, 1840, 60], [pine, 2160, 300], [pine, 2700, 330], [pine, 2790, 240], [pine, 3150, 320]],
     },
   ],
+  vehicles: [
+    { kind: "camper", on: 1, from: 240, to: 1300, size: 70, seconds: 60 },
+    { kind: "camper", on: 2, from: 1060, to: 1480, size: 128, seconds: 44, delay: -4 },
+    { kind: "jeep", on: 2, from: 1980, to: 2700, size: 120, seconds: 44 },
+  ],
   creatures: [
     { animal: "deer", on: 2, x: 325, size: 92, left: true, move: { kind: "breathe" } },
     { animal: "fox", on: 2, x: 20, size: 66, move: { kind: "breathe" } },

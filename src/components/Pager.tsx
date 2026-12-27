@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { goBy, goTo, loadPage, pageIds, pageLabel, usePage } from "../pages";
+import ViewSwitch from "./ViewSwitch";
 
 const preload = (id?: string) => () => void (id && loadPage(id).catch(() => {}));
 
@@ -11,7 +12,7 @@ export function Pager() {
   return (
     <nav
       aria-label="Pages"
-      className="fixed bottom-4 left-4 z-40 flex items-center gap-1 rounded-control border border-panel-border bg-panel p-1 shadow-card md:left-5"
+      className="pager fixed bottom-4 left-4 z-40 flex items-center gap-1 rounded-control border border-panel-border bg-panel p-1 shadow-card md:left-5"
     >
       <button className={arrow} disabled={at === 0} onClick={() => goBy(-1)} onPointerEnter={preload(pageIds[at - 1])} aria-label="Page before">
         <ArrowLeft size={16} />
@@ -37,6 +38,8 @@ export function Pager() {
       <button className={arrow} disabled={at === pageIds.length - 1} onClick={() => goBy(1)} onPointerEnter={preload(pageIds[at + 1])} aria-label="Next page">
         <ArrowRight size={16} />
       </button>
+      {/* On phones it is in the menu. */}
+      <ViewSwitch className="ml-1 border-l border-panel-border pl-2 max-md:hidden" />
     </nav>
   );
 }

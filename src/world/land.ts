@@ -42,20 +42,77 @@ export interface Creature {
 
 /** Things that move but are no animals. They have a drawing of their own in Thing.tsx. */
 export interface Thing {
-  kind: "sails" | "beam" | "smoke" | "tractor";
+  kind: "sails" | "beam" | "smoke" | "tractor" | "wreck";
   on: 0 | 1 | 2;
   x: number;
   up: number;
   size: number;
 }
 
+/** They cross the sea like the big animals, but nobody has to find them. Drawings in Vessel.tsx. */
+export interface Vessel {
+  kind: "boat" | "diver" | "liner";
+  /** From the top in % of the screen, or, for the one on the surface, above the bottom in units. */
+  y?: number;
+  up?: number;
+  size: number;
+  left?: boolean;
+  seconds: number;
+  delay: number;
+  pages: [number, number];
+}
+
+/** It follows the hills from one place to another and back. Drawings in Vehicles.tsx. */
+export interface Vehicle {
+  kind: "jeep" | "camper" | "pickup" | "snowmobile" | "train";
+  on: 0 | 1 | 2;
+  from: number;
+  to: number;
+  size: number;
+  seconds: number;
+  /** Negative: it is already on its way when the visitor comes. */
+  delay?: number;
+}
+
+/** Where a vehicle of this size stands on the ground: how high, and how much it leans. */
+export function standOn(ground: (x: number) => number, x: number, size: number) {
+  const back = ground(x - size * 0.32);
+  const front = ground(x + size * 0.32);
+  return { y: (back + front) / 2, lean: (Math.atan2(front - back, size * 0.64) * 180) / Math.PI };
+}
+
 export interface Land {
+  vessels?: Vessel[];
+  vehicles?: Vehicle[];
   layers: Layer[];
   creatures: Creature[];
   things?: Thing[];
   /** Grass in front of everything, which moves in the wind. */
   front?: (at: (x: number) => number) => string;
   sea?: boolean;
+}
+
+/** How far each layer moves to the left per page, in units of the drawings. The same as in world.css. */
+export const STEP = [60, 120, 200];
+/** One unit of the drawings in pixels: --u in world.css. */
+const unitOf = (width: number, height: number) => Math.max(width * 0.000625, height * 0.001056);
+
+/** The page on which an animal of this land can be seen best, as near as possible to `page`. */
+export function placeToSee({ creatures }: Land, animal: AnimalName, page: number, pageCount: number, width: number, height: number) {
+  const unit = unitOf(width, height);
+  const places = creatures.flatMap((creature, index) => {
+    if (creature.animal !== animal) return [];
+    const [first, last] = creature.pages ?? [0, pageCount - 1];
+    return Array.from({ length: last - first + 1 }, (_, i) => first + i).flatMap((at) => {
+      if (creature.on === "air") return [{ index, page: at, off: 0 }];
+      const middle = (creature.x + creature.size / 2 - at * STEP[creature.on]) * unit;
+      // 0 in the middle of the screen, 1 at its edge.
+      const off = Math.abs(middle / width - 0.5) * 2;
+      return off < 0.86 ? [{ index, page: at, off }] : [];
+    });
+  });
+  places.sort((a, b) => Math.abs(a.page - page) - Math.abs(b.page - page) || a.off - b.off);
+  return places[0];
 }
 
 export function groundOf({ base, swell, length, sharp }: Layer, seed: number) {
