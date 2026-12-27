@@ -49,16 +49,18 @@ function LensControl({ lens, center }: { lens: Lens; center: [number, number] })
   return null;
 }
 
-/** Beside the text on wide screens, under it on narrow ones. */
+/** In the middle under the name on wide screens (1024px, like the text), below the text on narrow ones. */
 function useLayout() {
   const { width, height } = useThree((state) => state.viewport);
+  const wide = useThree((state) => state.size.width >= 1024);
   return useMemo(() => {
+    if (wide) return { scale: 0.86, position: [0, -1.45, 0] as [number, number, number] };
     if (width > height) {
       return { scale: 1, position: [width * 0.24, -1.42, 0] as [number, number, number] };
     }
     const scale = (width / 2.75) * 1.05;
     return { scale, position: [0, -height / 2 + 0.05, 0] as [number, number, number] };
-  }, [width, height]);
+  }, [width, height, wide]);
 }
 
 function Scene({ containerRef }: { containerRef: RefObject<HTMLDivElement> }) {
@@ -71,8 +73,8 @@ function Scene({ containerRef }: { containerRef: RefObject<HTMLDivElement> }) {
   return (
     <>
       <group position={position} scale={scale}>
-        <group position={[0, 1.42, -1.6]}>
-          <ParticleShapes count={isTouch ? 5000 : 14000} />
+        <group position={[0, 1.42, -1.6]} scale={0.76}>
+          <ParticleShapes count={isTouch ? 5000 : 10000} />
         </group>
         <ScrollRig
           containerRef={containerRef}

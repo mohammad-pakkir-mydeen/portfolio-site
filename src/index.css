@@ -150,29 +150,50 @@ h3,
   }
 }
 
-/* Hero name: every letter rises on its own. */
-.rise-letter {
-  display: inline-block;
-  animation: rise 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(var(--i) * 18ms);
+/* The first page (sections/Hero): the name goes across the whole sky like the title of a film. Its motion is in opening.css. */
+.hero-name {
+  font-size: clamp(2.7rem, 14vw, 5rem);
+  font-weight: var(--display-weight);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
 }
-
-@keyframes rise {
-  from {
-    transform: translateY(0.5em) rotate(5deg);
-    opacity: 0;
+.hero-word {
+  display: block;
+  /* The letters rise from behind this edge. */
+  clip-path: inset(-0.2em -0.2em -0.22em);
+}
+.hero-sides {
+  padding-top: 1.25rem;
+  padding-bottom: 112vw; /* Mohammad stands there. */
+}
+@media (min-width: 1024px) {
+  .hero-name {
+    max-width: none;
+    padding: 0;
+    font-size: min(calc((100vw - 6rem) / var(--name-width)), 17svh);
+    line-height: 1.05;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .hero-word {
+    display: inline-block;
+  }
+  .hero-sides {
+    padding-top: clamp(1rem, 9svh, 7rem);
+    padding-bottom: 5rem;
+  }
+}
+@media (min-width: 2000px) {
+  .hero-sides {
+    max-width: 72vw;
+  }
+  .hero-sides > * {
+    zoom: 1.35;
   }
 }
 
-/* The static name waits as long as the opening animation may still start (SLOW_START_MS). */
 [data-deep] .static-hero {
   display: none;
-}
-.static-hero {
-  animation: count-fade 1ms var(--wait, 500ms) both;
-}
-[data-shown] .static-hero {
-  animation: none;
 }
 /* The sky of the environment, until its landscape has loaded. */
 .static-hero::before {
@@ -181,11 +202,6 @@ h3,
   z-index: -1;
   content: "";
   background: linear-gradient(rgb(var(--sky-top)), rgb(var(--sky-mid)) 58%, rgb(var(--sky-low)) 86%);
-}
-
-[data-late] :is(.rise-letter, .animate-fade-up) {
-  animation: none;
-  opacity: 1;
 }
 
 @keyframes count-fade {
@@ -249,28 +265,6 @@ footer,
 .reveal[data-seen] {
   opacity: 1;
   transform: none;
-}
-
-/* Small laptops: the first page still fits, with the pictures to choose an environment. */
-@media (min-width: 1024px) and (max-height: 800px) {
-  .hero {
-    padding-top: 4.6rem;
-  }
-  .hero .body-lead {
-    max-width: none; /* One line. */
-    white-space: nowrap;
-    font-size: 1rem;
-  }
-  .hero h1 {
-    font-size: clamp(2.4rem, 8.6vh, 4.4rem);
-  }
-  .hero :is(p, .mt-8) {
-    margin-top: 0.9rem;
-    margin-bottom: 0;
-  }
-  .hero h1 {
-    margin-top: 0.9rem;
-  }
 }
 
 /* A part of a card that opens to its own height. */
@@ -343,60 +337,6 @@ footer,
 
 .next-page:hover {
   border-color: oklch(var(--accent));
-}
-
-/* components/EnvelopeIntro.tsx: 1.5 seconds in one go. */
-.intro {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  background: oklch(var(--canvas));
-  animation: intro-leave 260ms 1240ms ease both;
-}
-.intro > * {
-  grid-area: 1 / 1;
-}
-.intro-envelope {
-  animation: pop 300ms cubic-bezier(0.16, 1, 0.3, 1), intro-shrink 260ms 620ms ease-in both;
-}
-.intro-flap {
-  transform-origin: 50% 60px;
-  transform-box: view-box;
-  animation: intro-open 380ms 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.intro-name {
-  font-family: var(--font-display);
-  font-size: clamp(2.4rem, 9vw, 7rem);
-  font-weight: var(--display-weight);
-  line-height: 1;
-  text-align: center;
-  color: oklch(var(--ink));
-  animation: intro-name 620ms 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-@keyframes intro-leave {
-  to {
-    opacity: 0;
-  }
-}
-@keyframes intro-shrink {
-  to {
-    opacity: 0;
-    transform: translateY(60px) scale(0.7);
-  }
-}
-@keyframes intro-open {
-  to {
-    transform: rotateX(180deg);
-  }
-}
-@keyframes intro-name {
-  from {
-    opacity: 0;
-    transform: translateY(40px) scale(0.2);
-  }
 }
 
 /* Inspector: draws the parts of the page and names their source folder. */

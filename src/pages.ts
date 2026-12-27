@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import { flushSync } from "react-dom";
 import { nav } from "./content";
+import { endOpening } from "./opening";
 import { createStore } from "./store";
 import { noteEvent, visit } from "./trace/trace";
 
@@ -73,7 +74,7 @@ async function show(id: string, offset: number) {
   if (!inOneScroll) document.documentElement.dataset.way = pageIds.indexOf(id) > pageIds.indexOf(from.id) ? "on" : "back";
   const opened = pageIds.filter((other) => from.opened.includes(other) || (inOneScroll ? upTo(id).includes(other) : other === id));
   flushSync(() => pageStore.set({ ...from, id, opened }));
-  document.documentElement.dataset.late = ""; // The name on the first page rises only once.
+  endOpening();
   jump(id, offset);
   if (inOneScroll) document.getElementById(`page-${id}`)!.animate({ opacity: [0, 1] }, 300);
   visit.enter(id, performance.now());
@@ -90,7 +91,7 @@ export async function changeView(view: View) {
   if (from.view === view) return;
   const offset = scrollY - topOf(from.id);
   delete document.documentElement.dataset.way; // No page slides in.
-  document.documentElement.dataset.late = "";
+  endOpening();
   flushSync(() => pageStore.set({ ...from, view, opened: view === "scroll" ? pageIds : from.opened }));
   jump(from.id, offset);
   localStorage.setItem(STORAGE_KEY, view);

@@ -31,7 +31,7 @@ export default function Desk() {
 
   return (
     <>
-      <div className="fixed bottom-4 right-4 z-40 flex gap-2 md:right-5">
+      <div className="desk-buttons fixed bottom-4 right-4 z-40 flex gap-2 md:right-5">
         <FoundButton />
         <DockButton label="Inspect this page" onClick={() => openDesk("inspector")}>
           <ScanSearch size={18} />

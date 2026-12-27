@@ -37,7 +37,7 @@
   position: absolute;
   inset: 4% -10% -8%;
   content: "";
-  background: radial-gradient(60% 26% at 26% 44%, rgb(74 240 176 / 0.5), transparent), radial-gradient(48% 20% at 62% 30%, rgb(90 226 214 / 0.42), transparent),
+  background: radial-gradient(60% 26% at 26% 44%, rgb(74 240 176 / 0.36), transparent), radial-gradient(48% 20% at 62% 30%, rgb(90 226 214 / 0.42), transparent),
     radial-gradient(44% 22% at 88% 52%, rgb(150 120 255 / 0.4), transparent);
   transform: skewY(-9deg);
 }
@@ -56,6 +56,13 @@
   background: radial-gradient(circle, rgb(var(--sun) / 0.95) 0 30%, rgb(var(--sun) / 0.32) 31%, transparent 70%);
   opacity: var(--sun-strength);
   transform: translate(calc(var(--page) * -5vw), calc(var(--page) * 2.6lvh));
+}
+
+/* On the first page it is large and stands behind Mohammad. */
+@media (min-width: 1024px) {
+  .world[data-home] .sun {
+    transform: translate(calc(-12vw - 23lvh), 13lvh) scale(1.75);
+  }
 }
 
 .land {

@@ -71,3 +71,10 @@ test("pages: every entry of the menu has a page", async () => {
   assert.equal(nav.length, PAGES);
   for (const { id } of nav.slice(1)) assert.match(pages, new RegExp(`\\b${id}: \\(\\) => import\\(`));
 });
+
+test("opening: the plain first page has the whole name and the title", async () => {
+  const { staticHero } = await load("/src/staticHero.ts");
+  const { profile } = await load("/src/content/profile.ts");
+  const text = staticHero.replace(/<[^>]+>/g, "");
+  for (const part of [profile.name, profile.title, profile.statement]) assert.ok(text.includes(part), part);
+});

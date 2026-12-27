@@ -58,13 +58,13 @@ function buildGeometry(count: number) {
     return [x + Math.cos(angle) * 0.34, y + (i % 4) * 0.12 - 0.18 + Math.sin(angle) * 0.09, Math.sin(angle) * 0.34];
   });
   const galaxy = shapePoints(count, (t, i) => {
-    const r = 0.4 + Math.sqrt(t) * 2.3;
+    const r = 0.4 + Math.sqrt(t) * 1.9;
     const angle = r * 2.6 + (i % 3) * ((Math.PI * 2) / 3) + (Math.random() - 0.5) * 0.7;
     return [Math.cos(angle) * r, Math.sin(angle) * r * 0.42 + (Math.random() - 0.5) * 0.16, Math.sin(angle) * r * 0.5];
   });
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute("position", new THREE.BufferAttribute(sphere, 3));
-  geometry.setAttribute("aCode", new THREE.BufferAttribute(textPoints("</>", count, 4.6), 3));
+  geometry.setAttribute("aCode", new THREE.BufferAttribute(textPoints("</>", count, 3.7), 3));
   geometry.setAttribute("aCluster", new THREE.BufferAttribute(cluster, 3));
   geometry.setAttribute("aGalaxy", new THREE.BufferAttribute(galaxy, 3));
   geometry.setAttribute("aSeed", new THREE.BufferAttribute(Float32Array.from({ length: count }, Math.random), 1));
@@ -114,7 +114,7 @@ varying float vAlpha;
 void main() {
   float d = length(gl_PointCoord - 0.5);
   if (d > 0.5) discard;
-  gl_FragColor = vec4(mix(uColorA, uColorB, smoothstep(0.55, 0.9, vSeed)), vAlpha * smoothstep(0.5, 0.15, d) * 0.8);
+  gl_FragColor = vec4(mix(uColorA, uColorB, smoothstep(0.55, 0.9, vSeed)), vAlpha * smoothstep(0.5, 0.15, d) * 0.62);
   #include <colorspace_fragment>
 }`;
 
@@ -129,7 +129,7 @@ export default function ParticleShapes({ count }: { count: number }) {
   const uniforms = useMemo(
     () => ({
       uTime: { value: 0 },
-      uFrom: { value: 3 },
+      uFrom: { value: 0 },
       uTo: { value: 0 },
       uMorph: { value: 0 },
       uPulse: { value: 0 },
@@ -176,7 +176,7 @@ export default function ParticleShapes({ count }: { count: number }) {
     u.uTime.value += step;
     u.uMorph.value = Math.min(now.inShape / MORPH_SECONDS, 1);
     u.uPulse.value = now.pulse;
-    u.uPointer.value.lerp(pointer, 0.15);
+    if (pointer.x !== 0 || pointer.y !== 0) u.uPointer.value.lerp(pointer, 0.15); // It is 0, 0 until the mouse moves.
   });
 
   return (

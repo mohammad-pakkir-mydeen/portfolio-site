@@ -53,6 +53,7 @@ A new animal needs an outline in `src/assets/animals`, a line in its README, a n
 - Only the first page comes with the site. The others load in the background and stay in memory.
 - The land is a few large paths, and only whole layers and animals move, so nothing is drawn again while it moves.
 
+- The opening (`src/opening.ts`, `src/opening.css`) starts in the plain HTML page of `src/staticHero.ts`, and React goes on with it. It only moves layers and never covers the page.
 - Text never waits for 3D. A scene goes inside `SceneSlot`, loaded with `React.lazy`, so it loads near the screen and pauses off screen.
 - Every scene uses `SceneCanvas`. Do not create a `Canvas` anywhere else.
 - Nothing is loaded from other websites, so no drei `Environment` presets.

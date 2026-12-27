@@ -12,6 +12,7 @@
 
 ## 3. Play
 - [x] 3.1 Animals react and are collected in the field guide
+- [x] 3.2 Opening: sunrise, rising land and the name across the sky; Mohammad stands in front of the sun
 
 ## 4. Proof
 - [x] 4.1 Tests for land, animals and pages; contrast, phone and keyboard checked

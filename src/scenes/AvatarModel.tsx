@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useGLTF, useAnimations } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
+import { useReducedMotion } from "../hooks/useReducedMotion";
 import { addLens, type Lens } from "./lens";
 import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
 
@@ -99,7 +100,12 @@ export default function AvatarModel({
   const hasClipMotion = names.length > 0;
   const t = useRef(0);
 
-  useFrame((_, delta) => {
+  const reduced = useReducedMotion();
+  useFrame(({ gl: { domElement } }, delta) => {
+    // It builds up from the feet, wireframe first.
+    if (lens && ready && lens.reveal.value < domElement.height * 1.5) {
+      lens.reveal.value += reduced ? domElement.height * 2 : domElement.height * Math.min(delta, 0.05) * 0.95;
+    }
     t.current += delta;
     if (!group.current) return;
 

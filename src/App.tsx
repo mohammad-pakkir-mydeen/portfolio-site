@@ -1,11 +1,11 @@
 import { createElement, memo, useEffect, useState } from "react";
 import CursorLight from "./components/CursorLight";
-import EnvelopeIntro, { shouldShowIntro } from "./components/EnvelopeIntro";
 import Footer from "./components/Footer";
 import Navbar from "./components/Navbar/Navbar";
 import { NextPage, Pager } from "./components/Pager";
 import { ScenesAllowed } from "./components/SceneSlot";
 import Desk from "./desk/Desk";
+import { isOpening, LAND_MS } from "./opening";
 import { followScroll, loaded, pageIds, pageStore } from "./pages";
 import Hero from "./sections/Hero/Hero";
 import World from "./world/World";
@@ -23,14 +23,17 @@ const Page = memo(function Page({ id, hidden, single }: { id: string; hidden: bo
 });
 
 export default function App() {
-  const [showIntro, setShowIntro] = useState(shouldShowIntro);
+  const [landComes, setLandComes] = useState(isOpening);
+  useEffect(() => {
+    const timer = setTimeout(() => setLandComes(false), LAND_MS);
+    return () => clearTimeout(timer);
+  }, []);
   const { id: page, opened, view } = pageStore.use();
   const single = view === "pages";
   useEffect(() => (single ? undefined : followScroll()), [single, opened]);
 
   return (
     <div className="relative">
-      {showIntro && <EnvelopeIntro onDone={() => setShowIntro(false)} />}
       <World />
       <CursorLight />
 
@@ -47,7 +50,7 @@ export default function App() {
 
       <Navbar />
 
-      <ScenesAllowed.Provider value={!showIntro}>
+      <ScenesAllowed.Provider value={!landComes}>
         <main id="main-content" data-view={view} tabIndex={-1} className="!outline-none">
           {opened.map((id) => (
             <Page key={id} id={id} hidden={single && id !== page} single={single} />

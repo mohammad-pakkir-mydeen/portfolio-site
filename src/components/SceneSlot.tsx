@@ -1,7 +1,7 @@
 import { Component, createContext, Suspense, useContext, useEffect, useRef, useState } from "react";
 import type { ReactNode, RefObject } from "react";
 
-/** False while the opening animation plays: starting 3D blocks the browser and would freeze it. */
+/** False while the land comes up in the opening: starting 3D at the same time would make it stutter. */
 export const ScenesAllowed = createContext(true);
 
 /** If 3D fails (no WebGL, download error), leave the space empty and keep the page working. */

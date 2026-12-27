@@ -36,6 +36,21 @@ While the field guide is open, the page SHALL step aside so that the land is fre
 - **WHEN** the visitor closes the field guide
 - **THEN** the page is back at the place where it was read
 
+### Requirement: Opening
+When a visitor opens the first page, the sun SHALL rise, the land SHALL come up layer by layer and the name SHALL rise across the sky. Nothing SHALL lie over the page meanwhile, and the name SHALL be there before the code has arrived.
+
+#### Scenario: Open the site
+- **WHEN** the visitor opens the first page
+- **THEN** the opening of the chosen environment plays, and buttons and arrow keys already work
+
+#### Scenario: Slow connection
+- **WHEN** the code arrives late
+- **THEN** the name and title are already readable and do not move when it arrives
+
+#### Scenario: No opening
+- **WHEN** the visitor opens another page by its address, or prefers reduced motion
+- **THEN** no opening plays
+
 ### Requirement: Calm for those who ask
 The environment SHALL stand still when the visitor prefers reduced motion.
 

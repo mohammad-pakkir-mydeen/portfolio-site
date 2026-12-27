@@ -5,6 +5,7 @@
   --radius: 14px;
   --radius-control: 10px;
   --font-display: system-ui, sans-serif;
+  --name-width: 13; /* Of the whole name on one line, in em of the typeface. */
   --display-weight: 700;
   --display-spacing: -0.025em;
   --card-shadow: 0 18px 36px -22px rgb(0 0 0 / 0.55);
@@ -255,12 +256,14 @@
 /* Type */
 :root[data-environment="forest"] {
   --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --name-width: 11.6;
   --display-weight: 750;
   --radius: 28px 6px 28px 6px;
   --radius-control: 16px 5px 16px 5px;
 }
 :root[data-environment="farm"] {
   --font-display: "Bitter Variable", Georgia, serif;
+  --name-width: 12.5;
   --display-weight: 800;
   --display-spacing: -0.03em;
   --radius: 6px;
@@ -268,12 +271,14 @@
 }
 :root[data-environment="ocean"] {
   --font-display: "Quicksand Variable", system-ui, sans-serif;
+  --name-width: 12.7;
   --display-weight: 700;
   --radius: 28px;
   --radius-control: 22px;
 }
 :root[data-environment="desert"] {
   --font-display: "Josefin Sans Variable", system-ui, sans-serif;
+  --name-width: 12.3;
   --display-weight: 600;
   --display-spacing: -0.02em;
   --radius: 0px;
@@ -281,12 +286,14 @@
 }
 :root[data-environment="winter"] {
   --font-display: "Outfit Variable", system-ui, sans-serif;
+  --name-width: 11.7;
   --display-weight: 500;
   --radius: 16px;
   --radius-control: 10px;
 }
 :root[data-environment="autumn"] {
   --font-display: "Fraunces Variable", Georgia, serif;
+  --name-width: 13.1;
   --display-weight: 650;
   --radius: 3px;
   --radius-control: 3px;

@@ -1,0 +1,88 @@
+/* The opening of the site (opening.ts). It only moves whole layers and fades, so it stays smooth while the code starts.
+   --since is how much of it the plain HTML page has already played. */
+.rise-letter {
+  display: inline-block;
+}
+
+[data-opening] {
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-opening] .rise-letter {
+  animation: rise 1100ms var(--out) both;
+  animation-delay: calc(120ms + var(--i) * 26ms - var(--since, 0ms));
+}
+[data-opening] .opening-in {
+  animation: opening-in 800ms var(--out) both;
+  animation-delay: calc(620ms + var(--late, 0) * 130ms - var(--since, 0ms));
+}
+[data-opening] header {
+  animation: from-above 800ms 700ms var(--out) both;
+}
+[data-opening] :is(.pager, .desk-buttons) {
+  animation: opening-in 800ms 1000ms var(--out) both;
+}
+
+/* It is dark, and then the light comes. */
+[data-opening] .static-hero::after,
+[data-opening] .world::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background: rgb(var(--sky-top));
+  animation: dawn 1700ms calc(var(--since, 0ms) * -1) ease-out both;
+}
+[data-opening] .static-hero::after {
+  position: fixed;
+}
+[data-opening] .world::after {
+  z-index: auto;
+}
+
+/* The nearer, the further it comes. `translate` leaves the way of the layers (transform) alone. */
+[data-opening] .world :is(.land, .sea, .air, .sun) {
+  animation: come-up 1900ms var(--out) both;
+}
+[data-opening] .world .sun {
+  --from: 62lvh;
+  animation-duration: 2400ms;
+}
+[data-opening] .world .land {
+  --from: 22lvh;
+}
+[data-opening] .world :is(.land[data-layer="1"], .sea, .air) {
+  --from: 38lvh;
+  animation-delay: 90ms;
+}
+[data-opening] .world .land:is([data-layer="2"], [data-layer="3"]) {
+  --from: 56lvh;
+  animation-delay: 180ms;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(150%) rotate(6deg);
+  }
+}
+@keyframes opening-in {
+  from {
+    opacity: 0;
+    translate: 0 26px;
+  }
+}
+@keyframes from-above {
+  from {
+    opacity: 0;
+    translate: 0 -100%;
+  }
+}
+@keyframes come-up {
+  from {
+    translate: 0 var(--from);
+  }
+}
+@keyframes dawn {
+  to {
+    opacity: 0;
+  }
+}
