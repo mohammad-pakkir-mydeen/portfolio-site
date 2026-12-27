@@ -1,0 +1,1 @@
+import{j as s}from"./index-DFbukiKI.js";import{L as r}from"./LitText-DxfJy1a2.js";function i({eyebrow:a,title:m,description:e}){return s.jsxs("div",{className:"max-w-3xl",children:[s.jsx("span",{className:"eyebrow",children:a}),s.jsx("h2",{className:"h2 mt-3",children:s.jsx(r,{children:m})}),e&&s.jsx("p",{className:"body-lead mt-5 max-w-2xl",children:e})]})}export{i as S};

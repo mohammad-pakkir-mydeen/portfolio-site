@@ -1,0 +1,1 @@
+import{r as m}from"./index-DFbukiKI.js";function i(r,t){const a=m.useRef(t);a.current=t,m.useEffect(()=>{if(!r)return;let n=performance.now(),o=requestAnimationFrame(function u(e){a.current(e,Math.min((e-n)/1e3,.1)),n=e,o=requestAnimationFrame(u)});return()=>cancelAnimationFrame(o)},[r])}export{i as u};

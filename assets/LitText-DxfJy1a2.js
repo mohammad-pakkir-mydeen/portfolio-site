@@ -1,0 +1,1 @@
+import{j as s}from"./index-DFbukiKI.js";function n({children:r}){return s.jsx(s.Fragment,{children:r.split(" ").map((e,t)=>s.jsxs("span",{className:"lit-word",style:{"--i":t},children:[e," "]},t))})}export{n as L};

@@ -1,0 +1,1 @@
+import{j as a}from"./index-DFbukiKI.js";import{u as i}from"./useInView-61wgtofI.js";function x({children:e,delay:r=0,className:s=""}){const{ref:o,inView:t}=i({threshold:0,rootMargin:"0px 0px -60px 0px",once:!0});return a.jsx("div",{ref:o,className:`reveal ${s}`,"data-seen":t||void 0,style:{"--delay":`${r}s`},children:e})}export{x as R};
