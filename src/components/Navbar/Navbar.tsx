@@ -14,7 +14,6 @@ export default function Navbar() {
   const [resumeOpen, setResumeOpen] = useState(false);
   const active = usePage();
 
-  const resumePdfUrl = `${import.meta.env.BASE_URL}resume.pdf`;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -139,7 +138,7 @@ export default function Navbar() {
 
        {resumeOpen && (
         <Suspense fallback={null}>
-          <ResumeModal onClose={() => setResumeOpen(false)} pdfUrl={resumePdfUrl} />
+          <ResumeModal onClose={() => setResumeOpen(false)} />
         </Suspense>
       )}
     </>

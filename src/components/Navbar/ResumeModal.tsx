@@ -1,12 +1,12 @@
 import { useEffect, useRef } from "react";
+import { resume } from "../../content";
 import { Download, ExternalLink, X, FileText } from "lucide-react";
 
 interface ResumeModalProps {
   onClose: () => void;
-  pdfUrl: string;
 }
 
-export default function ResumeModal({ onClose, pdfUrl }: ResumeModalProps) {
+export default function ResumeModal({ onClose }: ResumeModalProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   // The browser's own dialog keeps the focus inside and closes on Escape.
   useEffect(() => dialog.current?.showModal(), []);
@@ -39,8 +39,7 @@ export default function ResumeModal({ onClose, pdfUrl }: ResumeModalProps) {
               <div className="flex items-center gap-2">
                 {/* Download Button */}
                 <a
-                  href={pdfUrl}
-                  download="Mohammad_Pakkir_Mydeen_Resume.pdf"
+                  href={resume.download}
                   className="flex items-center gap-1.5 rounded-card border border-accent bg-accent px-3 py-1.5 text-xs font-medium text-canvas transition-all hover:opacity-90 active:scale-95 sm:px-4 sm:py-2 sm:text-sm"
                 >
                   <Download size={15} />
@@ -49,7 +48,7 @@ export default function ResumeModal({ onClose, pdfUrl }: ResumeModalProps) {
 
                 {/* Open in new tab (helpful for mobile or fallback) */}
                 <a
-                  href={pdfUrl}
+                  href={resume.open}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hidden items-center gap-1.5 rounded-card border border-panel-border bg-panel-raised px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:text-accent sm:flex sm:py-2 sm:text-sm"
@@ -73,7 +72,7 @@ export default function ResumeModal({ onClose, pdfUrl }: ResumeModalProps) {
             {/* Modal Body / PDF Viewer */}
             <div className="relative flex-1 bg-neutral-900/5">
               <iframe
-                src={`${pdfUrl}#toolbar=0`}
+                src={resume.preview}
                 title="Resume Preview"
                 className="h-full w-full border-none"
               />

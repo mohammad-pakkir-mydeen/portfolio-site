@@ -56,5 +56,5 @@ A new animal needs an outline in `src/assets/animals`, a line in its README, a n
 - The opening (`src/opening.ts`, `src/opening.css`) starts in the plain HTML page of `src/staticHero.ts`, and React goes on with it. It only moves layers and never covers the page.
 - Text never waits for 3D. A scene goes inside `SceneSlot`, loaded with `React.lazy`, so it loads near the screen and pauses off screen.
 - Every scene uses `SceneCanvas`. Do not create a `Canvas` anywhere else.
-- Nothing is loaded from other websites, so no drei `Environment` presets.
+- Nothing is loaded from other websites (only the resume, from Google Drive, when a visitor opens it), so no drei `Environment` presets.
 - Shrink a new avatar first with `scripts/optimize-models.mjs`. The steps are at the top of that file.

@@ -1,4 +1,4 @@
-import { achievements, education, jobs, nav, profile, projects, skillGroups } from "../content";
+import { achievements, education, jobs, nav, profile, projects, resume, skillGroups } from "../content";
 import { changeEnvironment, environments } from "../environment";
 import { goTo } from "../pages";
 import { changeTheme, themes } from "../theme";
@@ -11,7 +11,6 @@ export interface Actions {
 }
 
 const external = (url: string) => void window.open(url, "_blank", "noopener");
-export const resumeUrl = `${import.meta.env.BASE_URL}resume.pdf`;
 
 const commands: Record<string, { help: string; run: (args: string[], actions: Actions) => string }> = {
   help: {
@@ -89,7 +88,7 @@ const commands: Record<string, { help: string; run: (args: string[], actions: Ac
       return "Inspector opened";
     },
   },
-  resume: { help: "open my resume", run: () => (external(resumeUrl), "Opening the resume") },
+  resume: { help: "open my resume", run: () => (external(resume.open), "Opening the resume") },
   github: { help: "open my GitHub", run: () => (external(profile.links.github), "Opening GitHub") },
   source: {
     help: "open the code of this site",

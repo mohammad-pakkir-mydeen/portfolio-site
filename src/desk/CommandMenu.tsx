@@ -1,11 +1,10 @@
 import { ArrowRight, FileText, Github, Mountain, PawPrint, ScanSearch, SquareTerminal, SunMoon, type LucideIcon } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { changeEnvironment, environments } from "../environment";
-import { nav, profile } from "../content";
+import { nav, profile, resume } from "../content";
 import { views } from "../components/ViewSwitch";
 import { changeView, goTo } from "../pages";
 import { changeTheme, themes } from "../theme";
-import { resumeUrl } from "./run";
 import { closeDesk, openDesk } from "./store";
 
 interface Command {
@@ -34,7 +33,7 @@ export default function CommandMenu() {
       ...views.map(({ id, label, icon }) => ({ label, group: "Read as", icon, run: () => void changeView(id) })),
       ...environments.map((environment) => ({ label: environment.label, group: "Environment", icon: Mountain, run: () => void changeEnvironment(environment.id) })),
       ...themes.map((theme) => ({ label: `${theme.label} light`, group: "Light", icon: SunMoon, run: () => changeTheme(theme.id) })),
-      { label: "Resume", group: "Open", icon: FileText, run: () => window.open(resumeUrl, "_blank", "noopener") },
+      { label: "Resume", group: "Open", icon: FileText, run: () => window.open(resume.open, "_blank", "noopener") },
       { label: "GitHub", group: "Open", icon: Github, run: () => window.open(profile.links.github, "_blank", "noopener") },
     ],
     []

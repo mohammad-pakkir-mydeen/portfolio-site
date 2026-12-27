@@ -1,3 +1,11 @@
+/** The file in Google Drive. To update it, use "Manage versions" there: the link stays the same. */
+const resumeId = "1lZtcD_FW_x611ChYdQlAYJtrpm4JifXP";
+export const resume = {
+  open: `https://drive.google.com/file/d/${resumeId}/view`,
+  preview: `https://drive.google.com/file/d/${resumeId}/preview`,
+  download: `https://drive.google.com/uc?export=download&id=${resumeId}`,
+};
+
 export const profile = {
   name: "Mohammad Pakkir Mydeen",
   title: "Software Engineer",
